@@ -1198,8 +1198,8 @@ const EV = {
     { t: '아직은 야구가 먼저다', d: '', fx: () => '조금만 더 기다려 달라고 했다.' }] },
 
   // ── 프로 시스템 이벤트 ──
-  asiad: { title: '아시안게임 국가대표', text: p => `${p.year}년 아시안게임 대표팀 최종 명단에 이름이 올랐다. 9월, 리그가 한창인 시즌 도중에 소집된다. 금메달을 따면 병역 특례를 받는다.`, choices: p => [
-    { t: '출전한다', d: '', fx: () => { fameAdd(p, 8); if (chance(.72)) { p.mil = 'exempt'; p.flags.gold = 1; for (let i = p.queue.length - 1; i >= 0; i--) if (p.queue[i].id === 'military') p.queue.splice(i, 1); return '결승전 승리! 금메달이 목에 걸렸다. 병역 특례 대상이 됐다.'; } return '결승에서 아쉽게 패했다. 은메달. 군 문제는 그대로 남았다.'; } }] },
+  asiad: { title: '아시안게임 국가대표', text: p => `${p.year}년 아시안게임 대표팀 최종 명단에 이름이 올랐다. 9월, 리그가 한창인 시즌 도중에 소집된다. 태극마크를 달고 뛸 기회다.`, choices: p => [
+    { t: '출전한다', d: '', fx: () => { fameAdd(p, 8); if (chance(.72)) { p.flags.gold = 1; return '결승전 승리! 금메달이 목에 걸렸다. 시상대에서 애국가를 들었다.'; } return '결승에서 아쉽게 패했다. 은메달. 그래도 태극마크의 무게를 배웠다.'; } }] },
   military: { title: '입대', text: p => `만 ${p.age}세. ` + (p.age >= 27 ? '더는 미룰 수 없다. 군 문제를 해결해야 한다.' : '군 문제를 언제 해결할지 정해야 한다. 상무는 실력이 돼야 뽑힌다.'), choices: p => {
       const pr = clamp(.15 + (ovr(p) - (p.pro.need - 14)) * .07, .08, .95);
       if (p.pro.lg !== 'KBO') { const c = [{ t: '귀국해 현역으로 입대한다', d: '해외 구단 소속은 상무에 지원할 수 없다 · 계약 해지 · 18개월 뒤 KBO 드래프트', fx: () => { leaveOverseas(p); goArmy(p, 'active'); return '구단에 계약 해지를 요청하고 귀국했다. 훈련소로 향한다.'; } }]; if (p.age < 27) c.push({ t: '미룬다', d: '만 26세까지 미룰 수 있다', fx: () => '올해는 야구에 집중한다.' }); return c; }
@@ -1738,7 +1738,7 @@ function stepSeg(p, input, out, auto) {
   if (sea.seg === 2) {
     allStar(p, out, auto);
     // 아시안게임은 9~10월, 시즌 도중에 소집된다
-    if (pr.lg === 'KBO' && p.mil === 'none' && p.year % 4 === 2 && sea.role && sea.role !== '2군' && sea.role !== '콜업' && sea.top && ((p.age <= 25 && sea.top.war >= 1.2) || (p.age <= 29 && sea.top.war >= 3 && chance(.4)))) p.queue.push({ id: 'asiad' });
+    if (pr.lg === 'KBO' && p.year % 4 === 2 && sea.role && sea.role !== '2군' && sea.role !== '콜업' && sea.top && ((p.age <= 25 && sea.top.war >= 1.2) || (p.age <= 29 && sea.top.war >= 3 && chance(.4)))) p.queue.push({ id: 'asiad' });
     if (pr.lg === 'KBO' && sea.role !== '주전' && sea.role !== '마무리' && pr.con <= 0 && chance(.05)) { out.push({ t: '🔁 트레이드 마감(7월 31일)을 앞두고 구단이 움직였다.', c: 'dim' }); p.queue.push({ id: 'trade' }); }
   }
   if (!auto && !sea.hurt && sus > .5 && chance(.6)) { const ev = pickEvent(p, SEASON_EV); if (ev) p.queue.push({ id: ev }); }
