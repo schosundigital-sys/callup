@@ -1088,7 +1088,7 @@ const EV = {
     { t: '아직은 야구가 먼저다', d: '', fx: () => '조금만 더 기다려 달라고 했다.' }] },
 
   // ── 프로 시스템 이벤트 ──
-  asiad: { title: '아시안게임 국가대표', text: p => `${p.year}년 아시안게임 대표팀 최종 명단에 이름이 올랐다. 9월, 리그가 한창인 시즌 도중에 소집된다. 태극마크를 달고 뛸 기회다.`, choices: p => [
+  asiad: { title: '아시안게임 국가대표', text: p => `${p.year}년 아시안게임 대표팀 최종 명단에 이름이 올랐다. 태극마크를 달고 뛸 기회다.`, choices: p => [
     { t: '출전한다', d: '', fx: () => { fameAdd(p, 8); if (chance(.72)) { p.flags.gold = 1; return '결승전 승리! 금메달이 목에 걸렸다. 시상대에서 애국가를 들었다.'; } return '결승에서 아쉽게 패했다. 은메달. 그래도 태극마크의 무게를 배웠다.'; } }] },
   military: { title: '입대', text: p => `만 ${p.age}세. ` + (p.age >= 27 ? '더는 미룰 수 없다. 군 문제를 해결해야 한다.' : '군 문제를 언제 해결할지 정해야 한다. 상무는 실력이 돼야 뽑힌다.'), choices: p => {
       const pr = clamp(.15 + (ovr(p) - (p.pro.need - 14)) * .07, .08, .95);
@@ -1627,7 +1627,7 @@ function stepSeg(p, input, out, auto) {
   if (sea.big || sea.seg >= 3) { finalizeSeason(p, out); return; }
   if (sea.seg === 2) {
     allStar(p, out, auto);
-    // 아시안게임은 9~10월, 시즌 도중에 소집된다
+    // 아시안게임 대표 선발(4년 주기). 개최 시기는 대회마다 달라서 문구에는 월을 넣지 않는다
     if (pr.lg === 'KBO' && p.year % 4 === 2 && sea.role && sea.role !== '2군' && sea.role !== '콜업' && sea.top && ((p.age <= 25 && sea.top.war >= 1.2) || (p.age <= 29 && sea.top.war >= 3 && chance(.4)))) p.queue.push({ id: 'asiad' });
     if (pr.lg === 'KBO' && sea.role !== '주전' && sea.role !== '마무리' && pr.con <= 0 && chance(.05)) { out.push({ t: '🔁 트레이드 마감(7월 31일)을 앞두고 구단이 움직였다.', c: 'dim' }); p.queue.push({ id: 'trade' }); }
   }
@@ -3871,16 +3871,16 @@ function fitPlan() {
   if (!ac) return;
   cols = wide ? Math.max(3, Math.min(5, Math.floor(ac.clientWidth / 104))) : 2;
   aa.style.setProperty('--cols', cols);
-  layoutActs(aa, cols, wide ? 3 : 1);
+  layoutActs(aa, cols);
   if (!wide) return;
   for (d = 1; d <= 3 && pp.scrollHeight > pp.clientHeight + 1; d++) g.setAttribute('data-dense', d);
 }
-// 줄 나눔: 한 묶음이 여러 줄이면 줄마다 개수를 고르게 나누고(11개 → 4·4·3) 줄 폭을 꽉 채워서,
-// 마지막 줄에 한 칸만 떨어져 남지 않게 한다. minN보다 적은 묶음은 기본 격자 그대로 둔다.
-function layoutActs(aa, C, minN) {
+// 줄 나눔: 한 묶음이 여러 줄이면 줄마다 개수를 고르게 나누고(11개 → 4·4·3), 모든 줄이 폭을 꽉 채운다.
+// 마지막 줄에 한 칸만 떨어져 남거나, 칸이 적은 묶음이 왼쪽에 작게 몰려 보이지 않게 한다.
+function layoutActs(aa, C) {
   Array.prototype.forEach.call(aa.querySelectorAll('.acts'), function (ac) {
     var ts = ac.children, n = ts.length, rows = Math.ceil(n / C), per, short, L, r, i, k = 0, cnt;
-    if (n < minN || n === C) { ac.style.gridTemplateColumns = ''; for (i = 0; i < n; i++) ts[i].style.gridColumn = ''; return; }
+    if (!n || n === C) { ac.style.gridTemplateColumns = ''; for (i = 0; i < n; i++) ts[i].style.gridColumn = ''; return; }
     per = Math.ceil(n / rows); short = rows * per - n; L = short && per > 1 ? per * (per - 1) : per;
     ac.style.gridTemplateColumns = 'repeat(' + L + ', minmax(0, 1fr))';
     for (r = 0; r < rows; r++) { cnt = r < rows - short ? per : per - 1; for (i = 0; i < cnt && k < n; i++, k++) ts[k].style.gridColumn = 'span ' + (L / cnt); }
