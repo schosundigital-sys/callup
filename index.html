@@ -120,7 +120,8 @@ button:focus-visible, summary:focus-visible, input:focus-visible, select:focus-v
 .tbar .fill.low { background: var(--gray); }
 .tbar b { text-align: right; font-family: var(--num); font-size: 16px; font-weight: 700; }
 .legend { font-size: 11.5px; color: var(--dim); margin: 0 0 6px; }
-.rollc { margin-top: 10px; }
+.rollc { margin: 0 0 10px; }
+#talent { position: relative; }
 .btn.rollb { display: flex; width: 100%; align-items: center; justify-content: center; gap: 8px; min-height: 48px; background: var(--paper); color: var(--ink); border-color: var(--ink); }
 .dice { flex: none; }
 .rnote { margin: 6px 0 0; font-size: 12px; color: var(--dim); }
@@ -446,6 +447,8 @@ details.grp summary .avg { font-size: 11.5px; font-weight: 500; }
 .hofnote { margin: 16px 0 8px; padding: 14px 16px 13px; background: var(--hi); color: var(--hi-ink); border-radius: 8px; }
 .hofnote b { display: block; font-family: var(--disp); font-weight: 800; font-synthesis: none; font-size: 23px; line-height: 1.2; }
 .hofnote p { margin: 5px 0 0; font-size: 13.5px; font-weight: 600; line-height: 1.5; word-break: keep-all; }
+.shcard { display: grid; place-items: center; margin: 0 auto 14px; width: min(100%, 300px); aspect-ratio: 4 / 5; background: var(--tint); border: 1px solid var(--rule); font-size: 13px; color: var(--dim); text-align: center; }
+.shcard span { padding: 0 18px; line-height: 1.5; word-break: keep-all; } .shcard img { display: block; width: 100%; height: 100%; }
 /* 명예의 전당·도전 과제·저장 */
 .snote { margin: 0 0 4px; font-size: 13px; color: var(--dim); line-height: 1.55; word-break: keep-all; }
 .mrow { margin-top: 16px; }
@@ -528,7 +531,6 @@ details.grp summary .avg { font-size: 11.5px; font-weight: 500; }
   .bigs { margin-left: -14px; margin-right: -14px; }
   html.lock .app.main .game::after { content: ""; flex: none; order: 9; height: 58vh; height: 58dvh; }
   html.lock.tall .app.main .game::after { height: 74vh; height: 74dvh; }
-  #talent { display: flex; flex-direction: column; } #talent .rollc { order: -1; margin: 0 0 10px; }
 }
 @media (max-width: 359.98px) { .title h1 { font-size: 88px; } .lc > span { font-size: 10px; } }
 
@@ -539,7 +541,8 @@ details.grp summary .avg { font-size: 11.5px; font-weight: 500; }
   .bar .in { max-width: 960px; padding-left: 40px; padding-right: 40px; justify-content: flex-end; }
   .bar .btn { flex: 0 0 auto; width: auto; min-width: 220px; }
   .page { padding: 26px 40px 12px; } .page h2 { font-size: 40px; } .page.narrow { max-width: 640px; margin: 0 auto; }
-  .cgrid { display: grid; grid-template-columns: 300px 1fr; gap: 28px; align-items: start; }
+  .cgrid { display: grid; grid-template-columns: 300px 1fr; gap: 0 28px; align-items: start; }
+  .cgrid > .rollc { grid-column: 1; margin: 18px 0 0; } .cgrid > #talent { grid-column: 2; grid-row: 1 / span 3; }
   .tcard { display: grid; grid-template-columns: 1fr 1.2fr; gap: 4px 28px; padding: 18px 20px; } .tcard h3 { grid-column: 1 / -1; font-size: 24px; }
   .posgrid { grid-template-columns: repeat(4, 1fr); }
   .styled, .sheet .body, .page p, .paper .copy { max-width: 68ch; }
@@ -920,7 +923,9 @@ function availActs(p, mode) { // mode: school | pro | off
 }
 const BS = 3.2, BP = 6.2; // 고교 / 프로 1칸 기본 성장량
 
-function doAct(p, id, out, o) {
+// 어떤 활동을 골랐든 회복 칸을 다 채우면 그 자리에서 낫는다(예전에는 휴식·강한 훈련을 골랐을 때만 판정해 부상이 남았다).
+function doAct(p, id, out, o) { doAct0(p, id, out, o); healCheck(p, out); }
+function doAct0(p, id, out, o) {
   const a = ACTM[id]; if (!a) return;
   const school = o.mode === 'school';
   if (p.inj) {
@@ -2251,6 +2256,15 @@ function step(p, input) {
   const out = []; const picks = (input && input.picks) || [];
   if (p.queue.length) return out;
   const tm = p.pro ? trainMult(p) : 1;
+  const ph0 = p.phase, inj0 = p.inj, injS0 = inj0 ? inj0.slots : 0;
+  try { stepPhase(p, picks, out, tm, input); }
+  finally {
+    // 고교 부상은 달 단위로 낫는다. 활동 없이 지나간 달(번아웃)에도 시간은 흐르고, 한 해가 통째로 지나는 단계에서는 그해 안에 낫는다.
+    if (p.inj) { if (ph0 !== 'school') p.inj.slots = 0; else if (p.inj === inj0 && p.inj.slots === injS0) p.inj.slots -= 2; healCheck(p, out); }
+  }
+  return out;
+}
+function stepPhase(p, picks, out, tm, input) {
   switch (p.phase) {
     case 'school': stepSchool(p, picks, out); break;
     case 'college': {
@@ -2402,6 +2416,8 @@ const CHAL = [
   ['p200sv', '대기록', '200세이브', '투수로 통산 200세이브를 올린다', (p, x) => x.P && x.c.sv >= 200],
   ['p20w', '대기록', '20승 투수', '한 시즌 20승을 올린다', (p, x) => x.ms('s20w')],
   ['mlb', '대기록', '빅리거', '메이저리그 경기에 나선다', (p, x) => x.ms('mlb')],
+  ['npb', '대기록', '현해탄을 건너', '일본프로야구 1군 경기에 나선다', (p, x) => x.npbI >= 0],
+  ['npbmlb', '대기록', '일본 찍고 미국', '일본프로야구를 거쳐 메이저리그에 선다', (p, x) => x.npbI >= 0 && x.mlbI > x.npbI],
   ['gold', '대기록', '태극마크 금메달', '국가대표로 금메달을 딴다', (p, x) => !!p.flags.gold],
   ['gradeS', '대기록', '박수 칠 때 떠나다', 'S등급 이상으로 은퇴한다', (p, x) => p.phase === 'end' && /^S/.test(ending(p).grade)],
   ['dev', '다른 길', '세 자릿수 등번호의 반란', '육성선수로 입단해 주전이 된다', (p, x) => !!p.flags.dev && x.c.st >= 1],
@@ -2415,7 +2431,7 @@ const CHAL = [
   ['giver', '다른 길', '나누는 손', '기부와 재단으로 10억원을 내놓는다', (p, x) => (x.c.don || 0) >= 100000],
   ['rich', '다른 길', '100억 자산가', '자산 100억원을 모은다', (p, x) => assetsOf(p).total >= 1000000]
 ];
-function chalCtx(p) { const c = p.car; return { c, P: isP(p), aw: k => c.aw[k] || 0, ms: k => (p.miles || []).some(m => m.k === k), champ: Object.keys(c.aw).filter(k => / 우승$/.test(k) && k !== '홈런 더비 우승').reduce((a, k) => a + c.aw[k], 0) }; }
+function chalCtx(p) { const c = p.car; return { c, P: isP(p), npbI: p.hist.findIndex(h => h.top && NPB_TEAMS.includes(h.team)), mlbI: p.hist.findIndex(h => h.top && MLB_TEAMS.includes(h.team)), aw: k => c.aw[k] || 0, ms: k => (p.miles || []).some(m => m.k === k), champ: Object.keys(c.aw).filter(k => / 우승$/.test(k) && k !== '홈런 더비 우승').reduce((a, k) => a + c.aw[k], 0) }; }
 const CHALS = CHAL.map(a => ({ id: a[0], g: a[1], n: a[2], d: a[3] }));
 function challenges(p) { const x = chalCtx(p); return CHAL.filter(a => { try { return !!a[4](p, x); } catch (e) { return false; } }).map(a => a[0]); }
 // 명예의 전당에 남기는 한 줄 기록(은퇴한 뒤에 부른다)
@@ -2426,12 +2442,13 @@ function record(p) {
     w: P ? c.w : null, sv: P ? c.sv : null, k: P ? c.k : null, era: P && c.ip ? Math.round(c.er * 900 / c.ip) / 100 : null, h: P ? null : c.h, hr: P ? null : c.hr, rbi: P ? null : c.rbi, sb: P ? null : c.sb, avg: !P && c.ab ? Math.round(c.h * 1000 / c.ab) / 1000 : null };
 }
 // 엔딩 도감용 목록(ending()의 갈래와 같은 순서)
-const ENDS = [['goat', '전설 (GOAT)', 'S+'], ['mlb', '메이저리거', 'S'], ['retired_no', '영구결번', 'S'], ['legend', '리그의 전설', 'S'], ['franchise', '프랜차이즈 스타', 'A'], ['star', '슈퍼스타', 'A'], ['devmyth', '육성선수 신화', 'A'],
+const ENDS = [['goat', '전설 (GOAT)', 'S+'], ['mlb', '메이저리거', 'S'], ['retired_no', '영구결번', 'S'], ['legend', '리그의 전설', 'S'], ['npb', '열도를 흔든 남자', 'A'], ['franchise', '프랜차이즈 스타', 'A'], ['star', '슈퍼스타', 'A'], ['devmyth', '육성선수 신화', 'A'],
   ['sangmu', '상무 재기 신화', 'B+'], ['late', '대기만성', 'B+'], ['glass', '비운의 천재', 'B'], ['flash', '반짝 스타', 'B'], ['regular', '든든한 주전', 'B'], ['journey', '저니맨', 'C+'], ['backup', '백업 인생', 'C'],
   ['coffee', '커피 한 잔', 'D'], ['minor', '2군의 별', 'D'], ['undrafted', '미지명', 'F'], ['quit', '꿈을 접다', 'F']].map(a => ({ id: a[0], title: a[1], grade: a[2] }));
 // ───────── 엔딩 ─────────
 function ending(p) {
   const c = p.car, w = c.war, one = c.teams.length === 1, n = p.name, P = isP(p);
+  const npbH = p.hist.filter(h => h.top && NPB_TEAMS.includes(h.team)), npbWar = npbH.reduce((a, h) => a + (h.war || 0), 0);
   const awN = k => c.aw[k] || 0;
   let id, title, head, grade, desc;
   const set = (a, b, g, h, d) => { id = a; title = b; grade = g; head = h; desc = d; };
@@ -2443,6 +2460,7 @@ function ending(p) {
   else if (c.mlbY >= 3 && c.mlbWar >= 6) set('mlb', '메이저리거', 'S', `태평양을 건넌 ${n}, 빅리그에 이름을 새기다`, '세계 최고의 무대에서 통했다. 새벽마다 온 나라가 TV 앞에 앉았다.');
   else if (w >= 50 && one) set('retired_no', '영구결번', 'S', `${c.teams[0]}, ${n}의 등번호를 영원히 비운다`, '한 팀에서 시작해 한 팀에서 끝냈다. 그 번호는 이제 누구도 달 수 없다.');
   else if (w >= 50) set('legend', '리그의 전설', 'S', `${n} 은퇴… "그는 한 시대였다"`, '통산 기록 곳곳에 이름을 올렸다. 그의 등번호는 오래 기억될 것이다.');
+  else if (npbH.length >= 3 && npbWar >= 8) set('npb', '열도를 흔든 남자', 'A', `현해탄을 건넌 ${n}, 일본 야구에 이름을 남기다`, '정교하기로 이름난 일본 야구 한복판에서 통했다. 원정 응원석의 태극기가 해마다 늘었다.');
   else if (w >= 28 && one) set('franchise', '프랜차이즈 스타', 'A', `"영원한 ${c.teams[0].split(' ')[1]}맨" ${n}, 팬들의 눈물 속 은퇴`, '팀의 얼굴로 오랜 시간 사랑받았다.');
   else if (w >= 28) set('star', '슈퍼스타', 'A', `한 시대를 풍미한 ${n}, 그라운드와 작별`, '리그를 대표하는 스타였다. 그가 나오는 날은 관중석이 달랐다.');
   else if (c.peak >= 70 && c.bigInj >= 1 && p.age <= 34 && w < 25) set('glass', '비운의 천재', 'B', `"다치지만 않았다면…" ${n}, 미완의 재능으로 남다`, '재능은 누구나 인정했다. 몸이 따라주지 않았을 뿐이다.');
@@ -3800,9 +3818,10 @@ function renderCreate() {
   for (i = 1; i <= daysIn(c.y, c.m); i++) ds += '<option' + (i === c.d ? ' selected' : '') + '>' + i + '</option>';
   screen('create'); app.innerHTML = '<section class="page">' + stepsHtml(1) + '<h2>선수 등록</h2><p class="sub">타고난 재능은 무작위로 정해져요. 마음에 들 때까지 다시 뽑을 수 있어요.' + '</p>' +
     '<div class="cgrid"><div class="cform"><div class="field"><label for="nm">이름</label><input id="nm" maxlength="8" autocomplete="off" placeholder="선수 이름 (최대 8자)" value="' + esc(c.name) + '"></div>' +
-    '<div class="field"><label>생년월일</label><div class="row3"><select id="by" aria-label="출생 연도">' + ys + '</select><select id="bm" aria-label="월">' + ms + '</select><select id="bd" aria-label="일">' + ds + '</select></div><p class="rnote">생일은 재능과 상관없어요. 원하는 날짜를 넣으세요.</p></div></div>' +
+    '<div class="field"><label>생년월일</label><div class="row3"><select id="by" aria-label="출생 연도">' + ys + '</select><select id="bm" aria-label="월">' + ms + '</select><select id="bd" aria-label="일">' + ds + '</select></div><p class="rnote">생일은 재능과 상관없어요. 원하는 날짜를 넣으세요.</p></div></div>' + rollHtml() +
     '<div id="talent">' + talentBlock() + '</div></div></section>' +
     '<div class="bar"><div class="in"><button class="btn ghost sm" data-a="title">처음으로</button><button class="btn" data-a="toPos">이 재능으로 시작</button></div></div>';
+  fitTalent();
 }
 // 재능: 생일과 무관한 난수 시드. '다시 뽑기'는 새 시드를 뽑는다(횟수 제한 없음).
 function newSeed() { return Math.floor(Math.random() * 4294967296) >>> 0; }
@@ -3811,12 +3830,33 @@ var DICE = '<svg class="dice" viewBox="0 0 20 20" width="18" height="18" aria-hi
 function rollHtml() {
   return '<div class="rollc"><button class="btn rollb" data-a="roll">' + DICE + '재능 다시 뽑기</button></div>';
 }
-function talentBlock() { var t = curTal(); return talentHtml(t) + rollHtml(); }
+function talentBlock() { return talentHtml(curTal()); }
+// 재능 리포트는 내용에 따라 줄 수가 달라진다. 줄마다 나올 수 있는 가장 큰 높이를 재서 고정해, 다시 뽑아도 창이 움직이지 않게 한다.
+function talWorst() {
+  var base = curTal(), sk = Object.keys(E.STAT).sort(function (a, b) { return statName(b).length - statName(a).length; }), pk = Object.keys(E.POS).sort(function (a, b) { return posName(b).length - posName(a).length; });
+  var ty = Object.keys(E.TYPE_INFO), ag = E.AGE_INFO ? Object.keys(E.AGE_INFO).filter(function (k) { return k !== 'irr'; }) : [null], hs = [190, 170, 181], out = [], i, t, k;
+  for (i = 0; i < Math.max(ty.length, ag.length * 2, hs.length); i++) { t = {}; for (k in base) t[k] = base[k]; t.type = ty[i % ty.length]; t.ag = ag[i % ag.length]; t.irr = i >= ag.length; t.height = hs[i % hs.length]; t.thr = 'L'; t.bat = 'L'; t.gift = sk[0]; t.weak = sk[0]; t.rec = pk.slice(0, 3); out.push(t); }
+  return out;
+}
+function applyTalFit(card) { if (S.talFit) Array.prototype.forEach.call(card.querySelectorAll('.kv > dd'), function (dd, i) { if (S.talFit.mins[i]) dd.style.minHeight = S.talFit.mins[i] + 'px'; }); }
+function fitTalent() {
+  var box = document.getElementById('talent'), card = box && box.querySelector('.tcard'); if (!card) return;
+  var w = card.getBoundingClientRect().width, key = Math.round(w) + '|' + (document.fonts ? document.fonts.status : ''), ghost, mins = [];
+  if (!w) return;
+  if (!S.talFit || S.talFit.key !== key) {
+    ghost = document.createElement('div'); ghost.setAttribute('aria-hidden', 'true'); ghost.style.cssText = 'position:absolute;left:0;top:0;visibility:hidden;pointer-events:none;width:' + w + 'px';
+    ghost.innerHTML = talWorst().map(talentHtml).join(''); box.appendChild(ghost);
+    Array.prototype.forEach.call(ghost.querySelectorAll('.tcard'), function (c) { Array.prototype.forEach.call(c.querySelectorAll('.kv > dd'), function (dd, i) { mins[i] = Math.max(mins[i] || 0, Math.ceil(dd.getBoundingClientRect().height)); }); });
+    box.removeChild(ghost); S.talFit = { key: key, mins: mins };
+  }
+  applyTalFit(card);
+}
 function updTalent() {
   var box = document.getElementById('talent'); if (!box) { renderCreate(); return; }
   var old = Array.prototype.map.call(box.querySelectorAll('.tbar .fill'), function (f) { return f.style.width; });
   box.innerHTML = talentBlock();
-  var tc = box.querySelector('.tcard'); if (tc) { tc.classList.remove('tfade'); void tc.offsetWidth; tc.classList.add('tfade'); }
+  var tc = box.querySelector('.tcard'); if (tc) applyTalFit(tc);
+  if (tc) { tc.classList.remove('tfade'); void tc.offsetWidth; tc.classList.add('tfade'); }
   var fills = box.querySelectorAll('.tbar .fill'), next = Array.prototype.map.call(fills, function (f) { return f.style.width; });
   if (old.length !== fills.length) return;
   Array.prototype.forEach.call(fills, function (f, i) { f.style.transition = 'none'; f.style.width = old[i]; });
@@ -4064,7 +4104,7 @@ function fitRec() {
     for (d = 1; d <= 3 && rc.scrollWidth > rc.clientWidth + 1; d++) rc.setAttribute('data-tight', d);
   });
 }
-function fitAll() { if (S.p && /\bmain\b/.test(app.className)) fitPlan(); fitRec(); }
+function fitAll() { if (S.p && /\bmain\b/.test(app.className)) fitPlan(); fitRec(); fitTalent(); }
 var fitT;
 window.addEventListener('resize', function () { clearTimeout(fitT); fitT = setTimeout(fitAll, 80); });
 if (document.fonts && document.fonts.ready && document.fonts.ready.then) document.fonts.ready.then(fitAll);
@@ -4278,6 +4318,119 @@ function shareText(p, e) {
   l.push('은퇴 후: ' + e.after);
   return l.join('\n');
 }
+// ───────── 공유 ─────────
+function shareUrl() { return /^https?:$/.test(location.protocol) ? location.origin + location.pathname : ''; }
+function shareMsg(p, e) { var u = shareUrl(); return shareText(p, e) + '\n\n' + GAME_TITLE + ', ' + GAME_SUB + (u ? '\n' + u : ''); }
+function cvWrap(ctx, text, maxW) {
+  var words = String(text).split(' '), lines = [], cur = '', i, j, w, t;
+  for (i = 0; i < words.length; i++) {
+    w = words[i]; t = cur ? cur + ' ' + w : w;
+    if (ctx.measureText(t).width <= maxW) { cur = t; continue; }
+    if (cur) { lines.push(cur); cur = ''; }
+    if (ctx.measureText(w).width <= maxW) { cur = w; continue; }
+    for (j = 0; j < w.length; j++) { if (ctx.measureText(cur + w[j]).width > maxW && cur) { lines.push(cur); cur = ''; } cur += w[j]; }
+  }
+  if (cur) lines.push(cur);
+  return lines;
+}
+function cvFit(ctx, text, maxW, font, size, min) { do { ctx.font = font.replace('#', size); if (ctx.measureText(text).width <= maxW) break; size -= 2; } while (size > min); return size; }
+// 은퇴 기록 한 장(1080×1350). r은 E.record()가 돌려준 기록.
+function drawCard(r, logo) {
+  var W = 1080, H = 1350, M = 70, cv = document.createElement('canvas'), x = cv.getContext('2d'), y, i, lines, size;
+  var INK = '#131a2e', DIM = '#566076', BRAND = '#25408f', HI = '#ffd400', HIINK = '#3a2e00', RED = '#cf222e', TINT = '#f2f5fa', RULE = '#cfd6e2';
+  var SANS = '"Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif', DISP = '"Black Han Sans", ' + SANS, NUM = '"Barlow Condensed", "Bahnschrift", ' + SANS;
+  cv.width = W; cv.height = H; x.textBaseline = 'alphabetic';
+  x.fillStyle = '#fff'; x.fillRect(0, 0, W, H);
+  // 머리띠
+  x.fillStyle = BRAND; x.fillRect(0, 0, W, 150);
+  if (logo) { try { x.drawImage(logo, M, 47, 340, 56); } catch (e) { logo = null; } }
+  x.fillStyle = '#fff';
+  if (!logo) { x.font = '400 54px ' + DISP; x.textAlign = 'left'; x.fillText('스포츠조선', M, 96); }
+  x.textAlign = 'right'; x.font = '700 30px ' + SANS; x.fillText(GAME_TITLE + ' 특별판', W - M, 72); x.font = '500 26px ' + SANS; x.globalAlpha = .85; x.fillText(r.y1 + '년 ' + (r.pro ? '11' : '9') + '월', W - M, 110); x.globalAlpha = 1;
+  // 꼬리표
+  x.textAlign = 'left'; y = 228; x.font = '800 30px ' + SANS; var tg = r.pro ? '은퇴 특집' : '드래프트 그 후', tw = x.measureText(tg).width;
+  x.save(); x.transform(1, 0, -.16, 1, 0, 0); x.fillStyle = RED; x.fillRect(M + 36, y - 36, tw + 34, 50); x.restore(); x.fillStyle = '#fff'; x.fillText(tg, M + 17, y);
+  x.fillStyle = DIM; x.font = '600 30px ' + SANS; x.fillText(E.POS[r.pos] ? posName(r.pos) : '', M + tw + 56, y);
+  // 제목
+  x.fillStyle = INK; size = 86;
+  do { x.font = '400 ' + size + 'px ' + DISP; lines = cvWrap(x, r.head || '', W - M * 2); if (lines.length <= 3) break; size -= 8; } while (size > 54);
+  if (lines.length > 4) { lines.length = 4; lines[3] = lines[3].replace(/.$/, '…'); }
+  y = 250 + size; lines.forEach(function (l) { x.fillText(l, M, y); y += Math.round(size * 1.2); });
+  y = Math.max(y - Math.round(size * .55), 520); x.fillStyle = INK; x.fillRect(M, y, W - M * 2, 4); y += 44;
+  // 등급 도장과 칭호
+  var g = String(r.grade || ''), g0 = g.charAt(0), low = /[CDF]/.test(g0), cx = M + 84, cy = y + 84, gc = low ? '#7c869a' : RED;
+  x.save(); x.translate(cx, cy); x.rotate(-10 * Math.PI / 180); x.lineWidth = 6; x.strokeStyle = gc; x.beginPath(); x.arc(0, 0, 81, 0, Math.PI * 2); if (g0 === 'S') { x.fillStyle = RED; x.fill(); } x.stroke();
+  x.lineWidth = 2; x.strokeStyle = g0 === 'S' ? '#fff' : gc; x.beginPath(); x.arc(0, 0, 71, 0, Math.PI * 2); x.stroke();
+  x.fillStyle = g0 === 'S' ? '#fff' : gc; x.textAlign = 'center'; x.font = '400 ' + (g.length > 1 ? 66 : 78) + 'px ' + DISP; x.fillText(g, 0, g.length > 1 ? 24 : 28); x.restore();
+  x.textAlign = 'left'; x.fillStyle = INK; cvFit(x, r.title || '', W - M * 2 - 210, '800 #px ' + SANS, 58, 36); x.fillText(r.title || '', M + 204, y + 72);
+  x.fillStyle = DIM; x.font = '600 32px ' + SANS; x.fillText([r.name, '만 ' + r.age + '세', HAND[r.thr] + '투' + HAND[r.bat] + '타'].join('   '), M + 204, y + 126);
+  y += 168 + 40;
+  // 기록 여섯 칸
+  var av = function (v) { return typeof v === 'number' ? v.toFixed(3).replace(/^0/, '') : '-'; }, cells;
+  if (!r.pro || !r.debut) cells = [['최고 종합', E.f1(+r.peak || 0)], ['나이', '만 ' + r.age + '세'], [r.pro ? '누적 수입' : '프로 기록', r.pro ? wonShort(r.earn) : '없음']];
+  else if (r.P) cells = [['승', cm(r.w)], [+r.sv >= 20 || +r.sv > +r.w ? '세이브' : '경기', +r.sv >= 20 || +r.sv > +r.w ? cm(r.sv) : cm(r.g)], ['평균자책점', typeof r.era === 'number' ? r.era.toFixed(2) : '-'], ['탈삼진', cm(r.k)], ['통산 WAR', E.f1(+r.war || 0)], ['누적 수입', wonShort(r.earn)]];
+  else cells = [['타율', av(r.avg)], ['안타', cm(r.h)], ['홈런', cm(r.hr)], ['타점', cm(r.rbi)], ['통산 WAR', E.f1(+r.war || 0)], ['누적 수입', wonShort(r.earn)]];
+  var gap = 14, cw = (W - M * 2 - gap * 2) / 3, ch = 150;
+  cells.forEach(function (c, k) {
+    var bx = M + (k % 3) * (cw + gap), by = y + Math.floor(k / 3) * (ch + gap);
+    x.fillStyle = TINT; x.fillRect(bx, by, cw, ch); x.fillStyle = DIM; x.font = '700 27px ' + SANS; x.fillText(c[0], bx + 22, by + 46);
+    x.fillStyle = INK; cvFit(x, c[1], cw - 44, '700 #px ' + NUM, 84, 44); x.fillText(c[1], bx + 22, by + 124);
+  });
+  y += Math.ceil(cells.length / 3) * (ch + gap) + 26;
+  // 수상
+  var aws = (Array.isArray(r.aws) ? r.aws : []).slice().sort(function (a, b) { return (isGoldAw(b) ? 1 : 0) - (isGoldAw(a) ? 1 : 0); }), ax = M, rows = 0;
+  x.font = '700 28px ' + SANS;
+  for (i = 0; i < aws.length && y < H - 250; i++) {
+    var a = String(aws[i]), awW = x.measureText(a).width + 32;
+    if (ax + awW > W - M) { ax = M; y += 58; rows++; if (rows >= 2 || y >= H - 250) break; }
+    x.fillStyle = isGoldAw(a) ? HI : TINT; x.fillRect(ax, y, awW, 46); x.fillStyle = isGoldAw(a) ? HIINK : INK; x.fillText(a, ax + 16, y + 33); ax += awW + 10;
+  }
+  // 꼬리
+  x.fillStyle = HI; x.fillRect(0, H - 170, W, 170); x.fillStyle = HIINK; x.font = '400 56px ' + DISP; x.fillText('내 선수도 키워 보기', M, H - 92);
+  var u = shareUrl().replace(/^https?:\/\//, '').replace(/\/$/, ''); x.font = '600 28px ' + SANS; x.fillText(u || GAME_TITLE + ', ' + GAME_SUB, M, H - 46);
+  x.textAlign = 'right'; x.font = '400 64px ' + DISP; x.fillText(GAME_TITLE, W - M, H - 62);
+  return cv;
+}
+function loadLogo(color) {
+  return new Promise(function (res) {
+    var img = new Image(), done = false, fin = function (v) { if (!done) { done = true; res(v); } };
+    img.onload = function () { fin(img); }; img.onerror = function () { fin(null); }; setTimeout(function () { fin(null); }, 1500);
+    try { img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 358.74 59.05" width="717" height="118" fill="' + color + '">' + LOGO + '</svg>'); } catch (e) { fin(null); }
+  });
+}
+function makeCard(r) {
+  var fonts = document.fonts && document.fonts.load ? Promise.all([document.fonts.load('400 80px "Black Han Sans"', '콜업'), document.fonts.load('700 80px "Barlow Condensed"', '0123')]).catch(function () { }) : Promise.resolve();
+  var wait = new Promise(function (res) { setTimeout(res, 1800); });
+  return Promise.all([loadLogo('#ffffff'), Promise.race([fonts, wait])]).then(function (a) {
+    var cv = drawCard(r, a[0]);
+    return new Promise(function (res) { try { cv.toBlob(function (b) { res(b); }, 'image/png'); } catch (e) { try { cv = drawCard(r, null); cv.toBlob(function (b) { res(b); }, 'image/png'); } catch (e2) { res(null); } } });
+  });
+}
+function shareModal() {
+  var p = S.p, r; try { r = E.record(p); } catch (e) { r = null; }
+  openModal('<h3>친구에게 공유</h3><div class="shcard" id="shcard"><span>카드를 만드는 중이에요</span></div>' +
+    '<button class="btn" data-a="shGo">공유하기</button><div class="brow mrow"><button class="btn sm ghost" data-a="shSave" disabled>이미지 저장</button><button class="btn sm ghost" data-a="copy">글로 복사</button></div><div class="mrow"><button class="btn ghost" data-a="closeModal">닫기</button></div>', 'wide');
+  S.card = null; if (S.cardUrl) { try { URL.revokeObjectURL(S.cardUrl); } catch (e) { /* 무시 */ } S.cardUrl = null; }
+  if (!r) return;
+  makeCard(r).then(function (blob) {
+    var box = document.getElementById('shcard'); if (!blob) { if (box) box.innerHTML = '<span>이 브라우저에서는 카드를 만들 수 없어요. 글로 복사해 보내 주세요.</span>'; return; }
+    S.card = blob; S.cardUrl = URL.createObjectURL(blob);
+    if (box) { box.innerHTML = '<img alt="' + esc(p.name) + ' 선수의 은퇴 기록 카드" src="' + S.cardUrl + '">'; var sb = modal.querySelector('[data-a="shSave"]'); if (sb) sb.disabled = false; }
+  });
+}
+function cardName() { return 'callup-' + (S.p && S.p.year ? S.p.year : 'card') + '.png'; }
+function shareGo(btn) {
+  var p = S.p, e = E.ending(p), u = shareUrl(), data = { title: GAME_TITLE + ', ' + GAME_SUB, text: shareText(p, e) }, file = null;
+  if (u) data.url = u;
+  try { if (S.card && typeof File === 'function') file = new File([S.card], cardName(), { type: 'image/png' }); } catch (er) { file = null; }
+  if (file && navigator.canShare && navigator.canShare({ files: [file] })) data.files = [file];
+  if (navigator.share) { navigator.share(data).catch(function (er) { if (er && er.name === 'AbortError') return; copyText(shareMsg(p, e), null); toast('공유 창을 열 수 없어 글을 복사했어요. 붙여 넣어 보내 주세요', true); }); return; }
+  copyText(shareMsg(p, e), null); toast('글을 복사했어요. 메신저에 붙여 넣어 보내 주세요', true);
+}
+function shareSave() {
+  if (!S.cardUrl) return;
+  try { var a = document.createElement('a'); a.href = S.cardUrl; a.download = cardName(); a.style.display = 'none'; document.body.appendChild(a); a.click(); document.body.removeChild(a); toast('이미지를 만들었어요. 내려받기 폴더를 확인해 주세요', true); } catch (e) { toast('이 화면에서는 저장할 수 없어요. 이미지를 길게 눌러 저장해 주세요'); }
+}
 function renderEnding() {
   var p = S.p, e = E.ending(p), st = styleOf(p), h, lateCh = chalNew(p), hc = hofCommit(p);
   e.aws = e.aws || []; e.teams = e.teams || [];
@@ -4302,11 +4455,11 @@ function renderEnding() {
     notes.push('도전 과제는 ' + E.CHALS.length + '개 가운데 ' + chalDone() + '개를 이뤘어요.');
     h += '<section class="hofnote pfull"><b>' + (p.pro ? '명예의 전당 ' + hc.n + '번째 선수' : hc.n + '번째 야구 인생') + '</b>' + notes.map(function (t) { return '<p>' + esc(t) + '</p>'; }).join('') + '</section>';
   }
-  h += '</article><div class="endbtns"><button class="btn ghost" data-a="copy">결과 복사</button><button class="btn ghost" data-a="hall">명예의 전당</button><button class="btn" data-a="again">다시 하기</button></div>';
+  h += '</article><div class="endbtns"><button class="btn ghost" data-a="share">친구에게 공유</button><button class="btn ghost" data-a="hall">명예의 전당</button><button class="btn" data-a="again">다시 하기</button></div>';
   screen('ending'); app.innerHTML = h; fitRec(); top();
 }
 function copyText(t, btn) {
-  function done(ok) { btn.textContent = ok ? '복사했다' : '복사하지 못했다'; setTimeout(function () { btn.textContent = '결과 복사'; }, 2000); }
+  function done(ok) { if (!btn) return; var t0 = btn.getAttribute('data-t') || btn.textContent; btn.setAttribute('data-t', t0); btn.textContent = ok ? '복사했어요' : '복사하지 못했어요'; setTimeout(function () { btn.textContent = t0; }, 2000); }
   function fallback() { try { var ta = document.createElement('textarea'); ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); var ok = document.execCommand('copy'); document.body.removeChild(ta); done(ok); } catch (e) { done(false); } }
   if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function () { done(true); }, fallback); else fallback();
 }
@@ -4364,7 +4517,10 @@ function onClick(ev) {
     case 'retireYes': closeModal(); advance({ retire: true }); break;
     case 'quit': openModal('<h3>타이틀로 돌아갈까?</h3><p class="body">진행 상황은 자동 저장되어 있다. 이어하기로 돌아올 수 있다.</p><button class="btn" data-a="quitYes">타이틀로</button><div style="height:8px"></div><button class="btn ghost" data-a="closeModal">계속 플레이</button>'); break;
     case 'quitYes': closeModal(); renderTitle(); break;
-    case 'copy': copyText(shareText(p, E.ending(p)), b); break;
+    case 'copy': copyText(shareMsg(p, E.ending(p)), b); break;
+    case 'share': shareModal(); break;
+    case 'shGo': shareGo(b); break;
+    case 'shSave': shareSave(); break;
     case 'again': wipe(); S.p = null; renderTitle(); break;
   }
 }
@@ -4385,6 +4541,7 @@ document.addEventListener('toggle', function (ev) {
 
 if (MQ) { var onMQ = function () { if (S.p && /\bmain\b/.test(app.className)) renderMain(); }; if (MQ.addEventListener) MQ.addEventListener('change', onMQ); else if (MQ.addListener) MQ.addListener(onMQ); }
 if (!E) app.innerHTML = '<p style="padding:24px">게임 엔진을 불러오지 못했습니다.</p>'; else renderTitle();
+if (document.fonts && document.fonts.ready && document.fonts.ready.then) document.fonts.ready.then(function () { fitTalent(); });
 })();
 
 </script>
