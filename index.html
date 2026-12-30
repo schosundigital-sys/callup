@@ -289,7 +289,7 @@ details.grp summary .avg { font-size: 11.5px; font-weight: 500; }
 .shopi .si .cost { font-family: var(--num); font-size: 15px; font-weight: 700; color: var(--ink); } .shopi .cost i { font-style: normal; font-family: var(--sans); font-size: 12px; color: var(--red); font-weight: 500; }
 .shopi .btn { flex: none; } .shopi .own { flex: none; font-size: 12px; font-weight: 700; color: var(--up); }
 .links { display: flex; flex-wrap: wrap; gap: 6px; }
-.mbtn .mbadge { display: inline-block; min-width: 18px; margin-left: 6px; padding: 0 4px; font-style: normal; font-family: var(--num); font-size: 14px; font-weight: 700; line-height: 18px; border-radius: 3px; background: var(--hi); color: var(--hi-ink); text-align: center; }
+.mbtn .mbadge, .wbtn .mbadge, .wald summary .mbadge, .mnav .mbadge { display: inline-block; min-width: 18px; margin-left: 6px; padding: 0 4px; font-style: normal; font-family: var(--num); font-size: 14px; font-weight: 700; line-height: 18px; border-radius: 3px; background: var(--hi); color: var(--hi-ink); text-align: center; }
 .h .mbtn { min-height: 36px; padding: 4px 12px; }
 /* 진행 바 */
 .gobar { flex: none; display: flex; gap: 8px; padding: 8px 12px; border-top: 1px solid var(--rule); background: var(--paper); }
@@ -356,7 +356,14 @@ details.grp summary .avg { font-size: 11.5px; font-weight: 500; }
 .sweep::before { content: ""; position: absolute; top: -12%; bottom: -12%; left: 0; width: 44%; background: var(--hi); transform: translateX(-150%) skewX(-18deg); animation: sweep .62s cubic-bezier(.6, 0, .3, 1) both; }
 .sweep.k-bad::before { background: var(--red); }
 @keyframes sweep { to { transform: translateX(360%) skewX(-18deg); } }
-.mbtn .mbadge.bump { animation: bump .6s var(--ease-out) .1s both; }
+.mbtn .mbadge.bump, .wbtn .mbadge.bump, .wald summary .mbadge.bump, .mnav .mbadge.bump { animation: bump .6s var(--ease-out) .1s both; }
+/* 상태에 맞는 지출 제안 한 줄 */
+.tip { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; margin: 8px 14px; padding: 8px 10px 8px 11px; background: var(--hi-t); border-left: 4px solid var(--hi); font-size: 13px; line-height: 1.4; }
+.tip p { margin: 0; flex: 1 1 150px; min-width: 0; word-break: keep-all; }
+.tip p b { margin-right: 6px; font-weight: 800; }
+.tip .tipb { display: flex; gap: 6px; flex: none; }
+.tip .btn.sm { min-height: 40px; white-space: nowrap; }
+.sheet .tip { margin: 10px 0 12px; }
 @keyframes bump { 0% { transform: scale(1); } 35% { transform: scale(1.7); } 100% { transform: scale(1); } }
 
 /* ───────── 기념 입장권(마일스톤) · 기록실 ───────── */
@@ -517,6 +524,7 @@ details.grp summary .avg { font-size: 11.5px; font-weight: 500; }
   .status { flex: none; border-bottom: 1px solid var(--rule); }
   .g-left .info.pad { flex: none; }
   .links { padding: 0 14px 12px; flex: none; } .links .btn.sm { min-height: 32px; font-size: 12.5px; padding: 3px 10px; }
+  .g-left .tip { font-size: 12.5px; } .g-left .tip .btn.sm { min-height: 32px; font-size: 12.5px; padding: 3px 10px; }
   .inlog { flex: 1 1 0; min-height: 0; overflow-y: auto; padding: 10px 14px 12px; border-top: 1px solid var(--rule); background: var(--paper); }
   .inlog .logs li { font-size: 12.5px; padding: 5px 0; } .inlog .logs li.news { font-size: 13px; }
   .inlog .chips2 .sc { font-size: 15px; flex-basis: 38px; }
@@ -593,7 +601,7 @@ details.grp summary .avg { font-size: 11.5px; font-weight: 500; }
 }
 @media (prefers-reduced-motion: reduce) {
   .sweep { display: none; }
-  .sheet, .tcard.tfade, .sheet .mile.t-gold, .modal.stage::before, .big.lead .bt, .big.lead .bh, .big.lead .bd, .big.lead .by, .mbtn .mbadge.bump { animation: none; }
+  .sheet, .tcard.tfade, .sheet .mile.t-gold, .modal.stage::before, .big.lead .bt, .big.lead .bh, .big.lead .bd, .big.lead .by, .mbtn .mbadge.bump, .wbtn .mbadge.bump, .wald summary .mbadge.bump, .mnav .mbadge.bump { animation: none; }
   .tbar .fill, #toast { transition: none; }
   .btn:active:not(:disabled) { transform: none; }
 }
@@ -1019,7 +1027,7 @@ const EV = {
     { t: '몸 관리를 위해 고사한다', d: '피로 회복', fx: () => { fatAdd(p, -20); return '아쉽지만 드래프트 해의 몸 상태가 더 중요하다고 판단했다.'; } }] },
   pain: { cond: p => p.fatigue >= 62 && !p.inj, title: '통증 신호', text: p => isP(p) ? '공을 던질 때마다 팔꿈치 안쪽이 시큰거린다.' : '뛸 때마다 허벅지 뒤가 당긴다.', choices: p => [
     { t: '병원에 간다', d: '피로 ↓ / 진료비 10만', fx: () => { p.money -= 10; fatAdd(p, -28); return '"조금만 늦었으면 큰일 날 뻔했어요." 며칠 쉬니 통증이 가라앉았다.'; } },
-    { t: '참고 한다', d: '위험', fx: () => { if (chance(.45)) { const o = []; schoolInjury(p, o); return '결국 탈이 났다. ' + o[0].t; } grow(p, 'men', 1); return '다행히 큰 문제는 아니었다. 이번엔 운이 좋았다.'; } }] },
+    { t: '참고 한다', d: '위험', fx: () => { if (chance(.45)) { const o = []; schoolInjury(p, o); return '결국 탈이 났다. ' + o[0].t; } grow(p, 'men', 1); return '다행히 큰 문제는 아니었다. 이번엔 운이 좋았다.'; } }].concat(p.money >= 30 ? [{ t: '큰 병원에서 정밀 검사와 물리치료를 받는다', d: '피로 ↓↓ / 진료비 30만', fx: () => { p.money -= 30; fatAdd(p, -45); return '사진을 찍고 물리치료까지 받았다. "지금 잡아서 다행이에요." 몸이 한결 가볍다.'; } }] : []) },
   senior: { max: 1, cond: p => p.grade === 1, title: '선배의 한마디', text: () => '프로 지명이 유력한 3학년 선배가 훈련 뒤 불러 세운다. "너, 이거 한번 해봐."', choices: p => [
     { t: '귀 기울여 배운다', d: '핵심 능력 ↑', fx: () => '선배의 노하우는 교과서에 없는 것이었다. ' + keyGrow(p, 2.4) },
     { t: '야구 외 이야기를 묻는다', d: '멘탈·야구지능 ↑', fx: () => { grow(p, 'men', 1.8); grow(p, 'iq', 1.8); return '"프로는 실력만으로 가는 데가 아니야." 선배의 말이 오래 남았다.'; } }] },
@@ -1067,7 +1075,7 @@ const EV = {
     { t: '하루 푹 쉰다', d: '피로·스트레스 ↓', fx: () => { fatAdd(p, -10); stressAdd(p, -10); return '야구 생각을 하루 내려놓았다.'; } }] },
   ppain: { cond: p => p.fatigue >= 45, title: '참을 것인가', text: () => '몸 어딘가가 계속 신호를 보낸다. 하지만 지금 빠지면 자리를 뺏길지도 모른다.', choices: p => [
     { t: '참고 뛴다', d: '신임 ↑ / 부상 위험', fx: () => { p.trust = clamp(p.trust + 5, 0, 100); fatAdd(p, 12); if (chance(.3)) { keys(p, 2).forEach(k => add(p, k, -1.5)); p.fatigue = clamp(p.fatigue + 10, 0, 100); return '결국 탈이 났다. 며칠을 주사와 테이핑으로 버텼고, 몸에는 흔적이 남았다.'; } return '버텨냈다. 감독이 "근성 있다"며 어깨를 두드렸다.'; } },
-    { t: '트레이너에게 솔직히 말한다', d: '피로 ↓ / 신임 소폭 ↓', fx: () => { fatAdd(p, -18); p.trust = clamp(p.trust - 3, 0, 100); return '열흘 엔트리에서 빠졌다. 몸은 가벼워졌다.'; } }] },
+    { t: '트레이너에게 솔직히 말한다', d: '피로 ↓ / 신임 소폭 ↓', fx: () => { fatAdd(p, -18); p.trust = clamp(p.trust - 3, 0, 100); return '열흘 엔트리에서 빠졌다. 몸은 가벼워졌다.'; } }].concat(painPaid(p)) },
   pform: { title: '코치의 제안', text: p => isP(p) ? '"팔 각도를 조금 내려보자. 지금 폼으로는 한계가 있어."' : '"레그킥을 줄여보자. 지금 스윙으로는 빠른 공에 밀려."', choices: p => [
     { t: '바꿔본다', d: '성공하면 크게 성장, 실패하면 퇴보', fx: () => { if (chance(.6)) return '새 폼이 몸에 붙었다! ' + keyGrow(p, 3.2); keys(p, 2).forEach(k => add(p, k, -1.2)); stressAdd(p, 10); return '밸런스가 완전히 무너졌다. 원래 폼으로 돌아가는 데도 시간이 걸렸다.'; } },
     { t: '내 폼을 믿는다', d: '신임 ↓', fx: () => { p.trust = clamp(p.trust - 5, 0, 100); grow(p, 'men', 1); return '"제 방식으로 해보겠습니다." 코치는 말없이 돌아섰다.'; } }] },
@@ -1221,7 +1229,7 @@ Object.assign(EV, {
     { t: '평소 하던 대로 한다', d: '안정적', fx: () => playPost(p, d, 'norm') },
     { t: '승부처에서 과감하게 나선다', d: '영웅 아니면 역적', fx: () => playPost(p, d, 'bold') },
     { t: '팀을 위해 궂은일을 맡는다', d: '팀 승률 ↑ 신임 ↑', fx: () => playPost(p, d, 'team') }] },
-  surgery: { title: '수술대 앞에서', text: p => `진단명은 ${isP(p) ? '팔꿈치 내측 측부인대 파열' : '무릎 전방 십자인대 파열'}. 주치의는 수술을 권했다. 수술을 받으면 복귀까지 12~18개월. 예전 기량으로 돌아오는 선수는 열에 여덟쯤이다.`, choices: p => {
+  surgery: { title: '수술대 앞에서', text: p => `진단명은 ${isP(p) ? '팔꿈치 내측 측부인대 파열' : '무릎 전방 십자인대 파열'}. 주치의는 수술을 권했다. 수술을 받으면 복귀까지 12~18개월. 예전 기량으로 돌아오는 선수는 열에 여덟쯤이다.` + (p.money < 8000 ? ' 해외 명의에게 맡기는 길도 있지만 8,000만원이 든다. 지금 가진 돈으로는 어렵다.' : ''), choices: p => {
       const c = [{ t: '국내에서 수술받는다', d: '표준 재활 12~18개월', fx: () => '수술은 잘 끝났다. 이제부터는 시간과의 싸움이다.' }];
       if (p.money >= 8000) c.push({ t: '해외 명의에게 수술받는다', d: '8,000만원 · 복귀 성공률 ↑', fx: () => { p.money -= 8000; p.rehab.q = 1.2; return '이 분야 최고 권위자의 집도. "새 인대는 예전 것보다 튼튼할 겁니다."'; } });
       c.push({ t: '수술 없이 주사·재활로 버틴다', d: '성공하면 반년 만에 복귀 / 실패하면 결국 수술', fx: () => { if (chance(.4)) { p.rehab.fast = 1; p.rehab.n = '보존 치료'; p.rehab.q = 1.1; return '통증이 가라앉기 시작했다. 수술 없이 돌아갈 수 있을지도 모른다.'; } p.rehab.q = .93; stressAdd(p, 10); return '석 달을 버텼지만 통증은 그대로였다. 결국 수술대에 올랐다. 시간만 버렸다.'; } });
@@ -1234,7 +1242,17 @@ Object.assign(EV, {
       if (p.mil === 'none') c.push({ t: '군 복무부터 해결한다', d: '현역 18개월 · 전역하는 해 9월 드래프트', fx: () => { leaveOverseas(p); goArmy(p, 'active'); return '유예 기간을 군 복무로 채우기로 했다. 훈련소로 향한다.'; } });
       c.push({ t: '야구를 그만둔다', d: '엔딩', fx: () => { leaveOverseas(p); endGame(p, 'quit'); return '태평양 건너의 꿈은 여기까지였다.'; } });
       return c; } },
-  fa: { title: 'FA 권리 행사', text: (p, d) => `${p.pro.faDone ? '다시 FA 자격을 얻었다.' : p.flags.faSkip ? '미뤄 두었던 FA 권리를 행사한다.' : '드디어 FA다.'} 시장의 평가는 ${d.yrs}년 총액 ${won(d.sal * d.yrs)} 수준.` + (p.flags.scandal ? ' 징계 이력 때문에 몸값이 깎였다.' : '') + (d.mlb || d.npb ? ' 해외 구단들도 영입 의사를 전해 왔다.' : ''), choices: (p, d) => {
+  faAgent: { title: 'FA 협상을 누구에게 맡길까', text: p => { const f = p.queue.find(x => x.id === 'fa'), d = f && f.d; return `FA 시장이 열린다. 구단들이 부를 값은 ${d ? d.yrs + '년 총액 ' + won(d.sal * d.yrs) : '아직 알 수 없는 수준'} 안팎으로 보인다. 도장을 찍기 전에, 협상을 누가 할지부터 정해야 한다.`; }, choices: p => {
+      const cost = SHOPM.agent.cost(p), adj = k => { const f = p.queue.find(x => x.id === 'fa'); if (!f) return ''; const a = f.d.sal * f.d.yrs; f.d.sal = Math.max(LG.KBO.minSal, Math.min(420000, Math.round(f.d.sal * k / 100) * 100)); return `시장 평가 ${won(a)} → ${won(f.d.sal * f.d.yrs)}.`; };
+      return [
+        { t: '에이전트에게 맡긴다', d: `수수료 연 ${won(cost)}(연봉의 5%) · 몸값 ↑`, fx: () => { const r = buy(p, 'agent'); if (!r.ok) return '에이전트와 조건이 맞지 않았다. 결국 직접 협상 테이블에 앉는다.'; return '에이전트와 계약했다. "선수는 야구만 하세요. 숫자는 제가 봅니다."\n\n' + adj(1.08); } },
+        { t: '직접 협상한다', d: '수수료 없음 · 결과는 야구지능과 멘탈에 달렸다', fx: () => { const k = clamp(rnd(.93, 1.07) + (p.s.iq - 50) * .0015 + (p.s.men - 50) * .001, .9, 1.1); return (k >= 1.02 ? '단장과 마주 앉아 한 치도 물러서지 않았다. 제시액이 올라갔다.' : k <= .98 ? '숫자 싸움은 구단이 한 수 위였다. 테이블에서 조금 밀렸다.' : '몇 번의 만남 끝에 서로의 숫자를 확인했다. 큰 차이는 없었다.') + '\n\n' + adj(k); } }];
+    } },
+  rich1: { title: '첫 억대 연봉', text: p => `내년 연봉 ${won(p.pro.sal)}. 처음으로 억대 연봉 선수가 됐다. 통장에 찍힐 숫자가 아직 낯설다. 첫 큰돈을 어디에 쓸까.`, choices: p => [
+    { t: '부모님께 드린다', d: '1,000만원 · 멘탈·인성 ↑ 스트레스 ↓', fx: () => { p.flags.rich1 = 1; p.money = Math.max(0, p.money - 1000); grow(p, 'men', 2); p.char = clamp(p.char + 8, 0, 100); stressAdd(p, -12); return '봉투를 받아 든 어머니는 한참 말이 없으셨다. "네가 번 돈을 어떻게 쓰니." 그래도 받아 주셨다.'; } },
+    { t: '나에게 투자한다', d: '1,000만원 · 맞춤 제작 장비(핵심 능력 ↑)', fx: () => { p.flags.rich1 = 1; p.money = Math.max(0, p.money - 1000); p.own = p.own || {}; p.own.gear = p.year; return '손에 꼭 맞는 장비를 새로 맞췄다. ' + keys(p, 2).map(k => { add(p, k, .8); return STAT[k][0] + ' +0.8'; }).join(', ') + '\n\n트레이너와 영양사 같은 연간 계약도 지갑·상점에서 언제든 맺을 수 있다.'; } },
+    { t: '아껴 둔다', d: '쓸 곳은 지갑·상점에 모여 있다', fx: () => { p.flags.rich1 = 1; return '통장을 그대로 닫았다. 트레이너와 영양사 같은 연간 계약부터 집과 투자까지, 쓸 곳은 지갑·상점에 모여 있다.'; } }] },
+  fa: { title: 'FA 권리 행사', text: (p, d) => `${p.pro.faDone ? '다시 FA 자격을 얻었다.' : p.flags.faSkip ? '미뤄 두었던 FA 권리를 행사한다.' : '드디어 FA다.'} 시장의 평가는 ${d.yrs}년 총액 ${won(d.sal * d.yrs)} 수준.` + (hasAgent(p) ? ' 협상은 에이전트가 이끌고 있다.' : '') + (p.flags.scandal ? ' 징계 이력 때문에 몸값이 깎였다.' : '') + (d.mlb || d.npb ? ' 해외 구단들도 영입 의사를 전해 왔다.' : ''), choices: (p, d) => {
       const c = [
         { t: '원소속팀에 남는다', d: `${d.yrs}년 ${won(faSal(p, Math.round(d.sal * .95)) * d.yrs)} · 계약 기간 연봉 고정`, fx: () => { const b = signFA(p, Math.round(d.sal * .95), d.yrs); fameAdd(p, 5); return `${p.pro.team}과(와) 재계약. "이 팀에서 은퇴하고 싶습니다."\n\n계약금 ${won(b)}이 따로 들어왔다.`; } },
         { t: '최고액을 부른 팀으로 간다', d: `${d.yrs}년 ${won(faSal(p, Math.round(d.sal * 1.15)) * d.yrs)} · 계약 기간 연봉 고정`, fx: () => { changeTeam(p); const b = signFA(p, Math.round(d.sal * 1.15), d.yrs); p.trust = 60; fameAdd(p, -3); return (d.yrs === 1 ? `${p.pro.team}과(와) 1년 계약. 찾는 팀이 많지 않았다. 내년에 다시 증명해야 한다.` : d.sal * d.yrs >= 300000 ? `${p.pro.team}과(와) 대형 계약! 스포츠신문 1면을 장식했다.` : `${p.pro.team}과(와) ${d.yrs}년 계약. 새 유니폼을 입는다.`) + `\n\n계약금 ${won(b)}이 따로 들어왔다.`; } }];
@@ -1297,6 +1315,14 @@ const own = (p, id) => !!(p.own && p.own[id]);
 const hasAgent = p => own(p, 'agent') || !!p.flags.x_bigagent;
 const injMult = p => (own(p, 'trainer') ? .9 : 1) * (own(p, 'clinic') ? .85 : 1) * (own(p, 'nutri') ? .95 : 1);
 const trainMult = p => (own(p, 'trainer') ? 1.08 : 1) * (own(p, 'data') ? 1.05 : 1);
+// 산 것의 효과는 결과에 한 줄로 보여 준다(보이지 않는 +8%는 산 보람이 없다)
+function gearFx(p, out, tm, n) { if (tm > 1 && n) out.push({ t: `🧰 ${[own(p, 'trainer') && '개인 트레이너', own(p, 'data') && '데이터 분석 장비'].filter(Boolean).join('·')} 효과 — 훈련 성장 +${Math.round((tm - 1) * 100)}%`, c: 'dim' }); }
+// 프로의 통증 신호: 돈을 쓰면 엔트리에서 빠지지 않고 치료받는다
+function painPaid(p) {
+  if (own(p, 'clinic')) return [{ t: '재활 클리닉에서 집중 치료를 받는다', d: '멤버십 이용 · 피로 ↓↓ 신임 유지', fx: () => { fatAdd(p, -26); return '클리닉에서 사흘을 보냈다. 엔트리에서 빠지지 않고 통증을 잡았다.'; } }];
+  if (p.money >= 300) return [{ t: '내 돈으로 정밀 검진과 치료를 받는다', d: '300만원 · 피로 ↓↓ 신임 유지', fx: () => { p.money -= 300; fatAdd(p, -26); return '쉬는 날 병원을 찾아 정밀 검진과 주사 치료를 받았다. 엔트리에서 빠지지 않고 통증을 잡았다.'; } }];
+  return [];
+}
 function changeTeam(p, idx, needAdj) {
   const pr = p.pro; let t;
   if (pr.lg === 'MLB') t = pick(MLB_TEAMS.filter(x => x !== pr.team));
@@ -1780,6 +1806,7 @@ function finalizeSeason(p, out) {
     if (pr.lg === 'KBO' && pr.sal < 5000 && ns <= pr.sal * 1.04 && !tl && fl && fl.war >= 1) ns = pr.sal + (fl.war >= 2.5 ? 500 : 300); // 2군에서 잘한 해는 소폭 인상
     if (Math.abs(ns - pr.sal) <= pr.sal * .04) { out.push({ t: `💰 연봉 협상: ${won(pr.sal)} → ${won(pr.sal)} (동결)`, c: 'dim' }); ns = pr.sal; }
     if (ns !== pr.sal) out.push({ t: `💰 ${pr.expired || pr.lg !== 'KBO' ? '계약 만료 — 1년 재계약' : '연봉 협상'}: ${won(pr.sal)} → ${won(ns)}`, c: ns > pr.sal ? 'good' : 'bad' });
+    if (ag > 1 && ns > pr.sal) out.push({ t: '🧰 에이전트 효과 — 구단과의 줄다리기를 맡아 기준액을 10% 높였다', c: 'dim' });
     pr.sal = ns;
   } else if (hold) out.push({ t: back ? '💰 군 보류 선수 복귀 — 연봉은 입대 전 금액 그대로다. 협상은 다음 시즌 뒤에 한다.' : '💰 재활 복귀 시즌 — 연봉은 동결됐다.', c: 'dim' });
   else if (pr.con > 0) out.push({ t: pr.con === 1 ? `📄 계약 마지막 해가 남았다 — 연봉 ${won(pr.sal)} 고정` : `📄 다년 계약 ${pr.con}년 남음 — 연봉 ${won(pr.sal)} 고정`, c: 'dim' });
@@ -1808,12 +1835,14 @@ function finalizeSeason(p, out) {
       if (!milDue && p.year % 2 === 1 && pr.yrs >= 3 && pr.minor >= 2 && e >= pr.need - 7 && chance(.5)) q.push({ id: 'second', d: { team: TEAMS.indexOf(pick(TEAMS.filter(x => x !== pr.team))) } });
       else if (!milDue && role !== '주전' && role !== '마무리' && pr.con <= 0 && chance(.04)) q.push({ id: 'trade' });
       const milOk = p.mil !== 'none';
+      if (pr.sal >= 10000 && !p.flags.rich1 && p.money >= 1000) q.push({ id: 'rich1' });
       if (faNow) {
         // FA 시장: 자격을 채울 만큼 1군에서 버틴 선수의 몸값(총액 10억~300억, 중앙 40억 안팎)
         const af = p.age <= 30 ? 1 : p.age <= 33 ? .9 : p.age <= 35 ? .72 : .55; let yrs = p.age >= 36 ? 2 : p.age >= 34 ? 3 : 4;
         const mkt = (12000 + Math.pow(Math.max(0, w3 * .6 + war * .4), 1.35) * 45000) * rnd(.8, 1.25) * af * (hasAgent(p) ? 1.08 : 1) * Math.pow(.8, p.flags.scandal || 0);
         if (mkt < 60000) yrs = Math.min(yrs, 2); if (mkt < 26000 || (war < .3 && p.age >= 34)) yrs = 1; // C등급·저성과 FA는 짧고 작은 계약, 찾는 팀이 없으면 1년짜리(FA 미아)
         const fsal = Math.round(Math.min(420000, Math.max(mkt > 250000 ? 250000 + (mkt - 250000) * .45 : mkt, pr.sal * (war < .5 ? (p.age >= 34 ? .35 : .5) : w3 < 1 ? .55 : p.age <= 33 ? 1.08 : p.age <= 35 ? 1 : .75), yrs === 1 ? 15000 : 50000 / yrs)) / 100) * 100;
+        if (!hasAgent(p) && p.money >= SHOPM.agent.cost(p)) q.push({ id: 'faAgent' });
         q.push({ id: 'fa', d: { sal: fsal, yrs, mlb: o + (P ? 0 : 4) >= 77 && p.age <= 32 && milOk && fsal >= 80000, npb: o + (P ? 0 : 4) >= 73 && p.age <= 33 && milOk && fsal >= 40000 } });
       } else if (pr.svc >= 7 && pr.con <= 0 && p.flags.ovs >= 55 && war >= (P ? 3.2 : 3.6) && p.age <= 31 && milOk && (p.flags.postAsked || 0) < 2 && chance(hasAgent(p) ? .9 : .65)) { p.flags.postAsked = (p.flags.postAsked || 0) + 1; q.push({ id: 'posting' }); }
       pr.expired = pr.con <= 0 && pr.faDone ? 1 : 0;
@@ -1903,6 +1932,7 @@ function aging(p, out) {
 function newYear(p, out) {
   aging(p, out); p.year++; p.age++; if (p.pro && !p.army) { p.pro.yrs++; p.pro.need += rnd(-.8, .8); p.pro.str = clamp(.5 + (p.pro.str - .5) * .72 + rnd(-.3, .3), 0, 1); }
   fatAdd(p, -15 - (own(p, 'nutri') ? 8 : 0)); stressAdd(p, -10 - (own(p, 'mental') ? 8 : 0) - (own(p, 'home') ? 4 : 0) - (p.flags.x_kids ? 3 : 0));
+  if (out && p.pro && !p.army) { const fx = []; if (own(p, 'nutri')) fx.push('전담 영양사 피로 −8'); if (own(p, 'mental')) fx.push('멘탈 코치 스트레스 −8'); if (fx.length) out.push({ t: `🧰 겨울 회복 — ${fx.join(', ')} 추가`, c: 'dim' }); }
   if (p.flags.x_captain && p.pro) p.trust = clamp(p.trust + 2, 0, 100);
   yearly(p, out);
   if (p.age >= 44 && p.phase !== 'end') { endGame(p, 'retire'); out.push({ t: '더는 몸이 따라주지 않는다. 유니폼을 벗을 시간이다.', c: 'news' }); }
@@ -1948,6 +1978,18 @@ function shopView(p) {
     else if (p.money < cost) dis = '잔액 부족';
     return { id: s.id, n: s.n, d: s.d, cost, cat: s.cat, owned, yearly: !!s.yearly, dis };
   });
+}
+// 지금 상태에 맞는 지출 제안 하나(없으면 null). 상태가 나쁠 때만 뜬다
+function shopTip(p) {
+  const sh = shopView(p); if (!sh.length) return null;
+  const mk = (id, why, urgent, mul) => { const it = sh.find(x => x.id === id); return it && !it.dis && !it.owned && p.money >= it.cost * (mul || 1) ? { id: it.id, n: it.n, cost: it.cost, yearly: it.yearly, why, urgent: !!urgent } : null; };
+  if (p.phase === 'school') {
+    return (p.study < 25 ? mk('hsTutor', `학업 ${Math.round(p.study)}. 20 아래면 대회에 나가지 못한다.`, p.study < 20) : null)
+      || (p.fatigue >= 60 ? mk('hsTonic', `피로 ${Math.round(p.fatigue)}. 일정 칸을 쓰지 않고 회복한다.`, p.fatigue >= 75) : null);
+  }
+  return (p.phase === 'rehab' ? mk('clinic', '수술 뒤 복귀 성공률이 오른다.', 0, 1.5) : null)
+    || (p.fatigue >= 60 ? mk('nutri', `피로 ${Math.round(p.fatigue)}. 회복이 빨라지고 부상 위험이 준다.`, 0, 2) : null)
+    || (p.stress >= 60 ? mk('mental', `스트레스 ${Math.round(p.stress)}. 해마다 더 덜어 내고 시즌 성적도 조금 오른다.`, 0, 2) : null);
 }
 function buy(p, id) {
   const it = shopView(p).find(x => x.id === id); if (!it) return { ok: false, msg: '지금은 살 수 없다.' };
@@ -2124,7 +2166,7 @@ function hsSummary(p) { return (p.hs || []).filter(x => x.st).map(x => ({ y: x.y
 function hsText(p) { const a = hsSummary(p); if (!a.length) return ''; const best = {}; a.forEach(x => { const k = x.st; best[k] = (best[k] || 0) + 1; }); return ['우승', '준우승', '4강', '8강', '16강'].filter(k => best[k]).map(k => `${k} ${best[k]}회`).join(' · '); }
 function view(p) {
   const v = viewBase(p);
-  v.info = infoOf(p); v.shop = shopView(p); v.auto = !!v.auto;
+  v.info = infoOf(p); v.shop = shopView(p); v.tip = shopTip(p); v.auto = !!v.auto;
   v.title = jf(v.title); v.sub = jf(v.sub); v.note = jf(v.note); v.info.forEach(x => { x.v = jf(x.v); });
   v.acts.forEach(a => { a.dis = a.cost && p.money < a.cost ? '잔액 부족' : null; });
   return v;
@@ -2191,7 +2233,7 @@ function step(p, input) {
       p.flags.indieTest = p.flags.exOvs ? 0 : 1; if (hadBan) out.push({ t: exKBO(p) ? '📣 유예 기간이 끝났다. 국내 구단 입단 테스트에 나선다.' : '📣 유예 기간이 끝났다. 해외파 자격으로 신인 드래프트에 나선다. 계약금은 없고 연봉은 최저다.', c: 'news' });
       queueDraft(p);
       break; }
-    case 'camp': picks.forEach(id => doAct(p, id, out, { mode: 'pro', mult: tm })); p.phase = 'season'; startSeason(p, out); break;
+    case 'camp': picks.forEach(id => doAct(p, id, out, { mode: 'pro', mult: tm })); gearFx(p, out, tm, picks.length); p.phase = 'season'; startSeason(p, out); break;
     case 'season': {
       if (!p.sea) startSeason(p, out);
       const auto = !!(input && input.auto);
@@ -2210,7 +2252,7 @@ function step(p, input) {
       break; }
     case 'off':
       if (input && input.retire) { endGame(p, 'retire'); out.push({ t: '은퇴를 선언했다. 긴 여정이 끝났다.', c: 'news' }); break; }
-      picks.forEach(id => doAct(p, id, out, { mode: 'off', mult: tm })); p.phase = 'camp'; newYear(p, out); break;
+      picks.forEach(id => doAct(p, id, out, { mode: 'off', mult: tm })); gearFx(p, out, tm, picks.length); p.phase = 'camp'; newYear(p, out); break;
     case 'army': {
       const s = p.army.kind === 'sangmu', last = p.army.left <= 1, f = last ? .45 : 1;
       (s ? picks : picks.filter(id => ACTIVE_ACTS.includes(id))).forEach(id => doAct(p, id, out, { mode: 'pro', mult: s ? 1.05 : .6 }));
@@ -3444,7 +3486,7 @@ function num(v, kind) {
 function pair(x, y, sep) { return (x == null && y == null) ? '-' : num(x == null ? 0 : x) + sep + num(y == null ? 0 : y); }
 // 엔진 로그는 앞머리에 그림 문자를 달고 온다(검수 도구가 그 문자로 줄을 분류한다).
 // 화면에서는 그림 문자를 떼고, 글만으로는 분류를 알 수 없는 줄에만 짧은 머리말을 붙인다.
-var LTAG = { '🏟': '팀', '⚾': '경기', '📊': '시즌', '📋': '개막', '💳': '지출', '😴': '휴식', '💵': '정산', '💰': '연봉', '📚': '공부', '⭐': '올스타', '🩹': '재활', '🌸': '진급', '📉': '보직', '🌎': '경쟁', '🎖': '상무', '🏥': '재활', '📞': '콜업', '🤝': '투자', '💸': '투자', '🎉': '데뷔', '📈': '보직', '📄': '계약', '🏅': '기록', '🎮': '휴식', '🚑': '부상', '🍂': '가을야구', '🌧': '부진', '🔥': '번아웃', '🫡': '전역', '✅': '회복', '⏳': '나이', '🔧': '성장', '🎓': '대학', '🧊': '피로', '🏠': '가족', '👀': '스카우트', '🏕': '독립리그', '⚠': '경고', '⛔': '학업', '🪖': '군', '🔁': '이적', '🎁': '옵션', '📺': '방송', '🧱': '적응', '🅒': '주장', '💥': '기록', '📝': '등록', '⬆': '승격', '📣': '드래프트', '🌀': '기록', '🚫': '기록', '📜': '기록', '🏆': '수상', '🏢': '수입', '🏫': '수입', '📮': '입영' };
+var LTAG = { '🧰': '효과', '🏟': '팀', '⚾': '경기', '📊': '시즌', '📋': '개막', '💳': '지출', '😴': '휴식', '💵': '정산', '💰': '연봉', '📚': '공부', '⭐': '올스타', '🩹': '재활', '🌸': '진급', '📉': '보직', '🌎': '경쟁', '🎖': '상무', '🏥': '재활', '📞': '콜업', '🤝': '투자', '💸': '투자', '🎉': '데뷔', '📈': '보직', '📄': '계약', '🏅': '기록', '🎮': '휴식', '🚑': '부상', '🍂': '가을야구', '🌧': '부진', '🔥': '번아웃', '🫡': '전역', '✅': '회복', '⏳': '나이', '🔧': '성장', '🎓': '대학', '🧊': '피로', '🏠': '가족', '👀': '스카우트', '🏕': '독립리그', '⚠': '경고', '⛔': '학업', '🪖': '군', '🔁': '이적', '🎁': '옵션', '📺': '방송', '🧱': '적응', '🅒': '주장', '💥': '기록', '📝': '등록', '⬆': '승격', '📣': '드래프트', '🌀': '기록', '🚫': '기록', '📜': '기록', '🏆': '수상', '🏢': '수입', '🏫': '수입', '📮': '입영' };
 Object.keys(LTAG).forEach(function (k) { var n = k.replace(/\uFE0F/g, ''); if (n !== k) LTAG[n] = LTAG[k]; });
 var EMO = /^\s*((?:[\u2190-\u21FF\u2300-\u23FF\u2600-\u27BF\u2B00-\u2BFF]|[\uD83C-\uD83E][\uDC00-\uDFFF])\uFE0F?)\s*/;
 // 같은 그림 문자를 좋은 일과 나쁜 일에 함께 쓰는 줄이 있어서, 분류 이름은 내용으로 한 번 더 가린다.
@@ -3824,6 +3866,17 @@ function shopHtml(p, v) {
   });
   return h;
 }
+// 지금 상태에 맞는 지출 제안 한 줄. 닫으면 그 학년(프로는 그해) 동안 다시 권하지 않는다.
+function tipKey(p) { return p.phase === 'school' ? 'g' + p.grade : 'y' + p.year; }
+function tipOf(p, v) { var t = v && v.tip; if (!t || typeof E.buy !== 'function') return null; return p.tipOff && p.tipOff[t.id] === tipKey(p) ? null : t; }
+function tipHtml(t) {
+  if (!t) return '';
+  return '<div class="tip"><p><b>' + esc(t.n) + '</b>' + esc(t.why) + '</p><div class="tipb"><button class="btn sm" data-a="buy" data-v="' + esc(t.id) + '">' + (t.yearly ? '계약 연 ' : '구매 ') + esc(E.won(t.cost)) + '</button><button class="btn ghost sm" data-a="tipoff" data-v="' + esc(t.id) + '">닫기</button></div></div>';
+}
+// 지갑 배지: 살 수 있는데 아직 본 적 없는 항목 수. 지갑을 열면 본 것으로 친다.
+function shopCan(p, v) { return (v.shop || []).filter(function (it) { return !it.owned && !it.dis && it.cost <= p.money; }); }
+function shopNew(p, v) { var seen = p.seenShop || []; return shopCan(p, v).filter(function (it) { return seen.indexOf(it.id) < 0; }).length; }
+function shopSeen(p) { var v; try { v = E.view(p); } catch (e) { return; } var seen = p.seenShop || (p.seenShop = []); shopCan(p, v).forEach(function (it) { if (seen.indexOf(it.id) < 0) seen.push(it.id); }); }
 function walletHtml() { var p = S.p; return '<h3>지갑·상점</h3><div class="shopgrid">' + shopHtml(p, E.view(p)) + '</div><button class="btn" data-a="closeModal">닫기</button>'; }
 function walletModal() { openModal(walletHtml(), 'wide'); }
 var MTABS = [['plan', '일정'], ['stats', '능력치'], ['rec', '기록'], ['wallet', '지갑']];
@@ -3838,6 +3891,8 @@ function renderMain() {
   if (!S.resetScroll) Array.prototype.forEach.call(app.querySelectorAll('[data-sc]'), function (el) { keep[el.getAttribute('data-sc')] = el.scrollTop; });
   S.resetScroll = false;
   var bumpNow = !!S.bump && modal.hidden; if (bumpNow) S.bump = false;
+  var sn = shopNew(p, v), sBump = false; if (modal.hidden) { sBump = S.shopN != null && sn > S.shopN; S.shopN = sn; }
+  var sb = sn ? '<i class="mbadge' + (sBump ? ' bump' : '') + '" aria-label="새로 살 수 있는 항목 ' + sn + '개">' + sn + '</i>' : '';
   var mc = mileCount(p), mbtn = typeof E.mileBoard === 'function' ? '<button class="btn ghost sm mbtn" data-a="miles">기록실' + (mc ? '<i class="mbadge' + (bumpNow ? ' bump' : '') + '">' + mc + '</i>' : '') + '</button>' : '';
   var links = mbtn + (v.canRetire ? '<button class="btn ghost sm" data-a="retire">은퇴 선언</button>' : '') + '<button class="btn ghost sm" data-a="quit">타이틀로</button>';
   h = '<div class="game" data-sc="game" data-mtab="' + esc(S.mtab) + '"><aside class="g-left" data-sc="left">' +
@@ -3845,9 +3900,9 @@ function renderMain() {
     (st && st.n ? '<span class="tag" title="' + esc(st.d || '') + '">' + esc(st.n) + '</span>' : '') + '</p>' + (sub.length ? '<p class="hsub">' + spans(sub) + '</p>' : '') + '</div>' +
     '<div class="ovr"><small>종합</small><b>' + E.f1(o) + '</b>' + (Math.abs(dOvr) >= .05 ? '<i class="' + (dOvr > 0 ? 'up' : 'down') + '">' + (dOvr > 0 ? '▲' : '▼') + E.f1(Math.abs(dOvr)) + '</i>' : '') + '</div></div></header>' +
     '<div class="chips m-only">' + chipsHtml(p) + '</div>' +
-    '<div class="status d-only">' + statusHtml(p) + '</div>' + infoHtml(infoRows(p, v), 'd-only pad') +
-    '<section class="pane pane-wallet" data-sc="wallet"><details class="wald"' + (S.walOpen ? ' open' : '') + '><summary><span>지갑·상점</span><span class="pv">보유 ' + esc(E.won(p.money)) + '</span></summary>' + shopHtml(p, v) + '</details></section>' +
-    '<div class="links d-only"><button class="btn ghost sm" data-a="wallet">지갑·상점</button>' + links + '</div>' +
+    '<div class="status d-only">' + statusHtml(p) + '</div>' + tipHtml(tipOf(p, v)) + infoHtml(infoRows(p, v), 'd-only pad') +
+    '<section class="pane pane-wallet" data-sc="wallet"><details class="wald"' + (S.walOpen ? ' open' : '') + '><summary><span>지갑·상점' + sb + '</span><span class="pv">보유 ' + esc(E.won(p.money)) + '</span></summary>' + shopHtml(p, v) + '</details></section>' +
+    '<div class="links d-only"><button class="btn ghost sm wbtn" data-a="wallet">지갑·상점' + sb + '</button>' + links + '</div>' +
     '<section class="inlog d-only" data-sc="inlog"><h3 class="h"><span>최근 결과</span></h3>' + logsBlock() + (p.phase === 'off' ? adSlot('season-recap') : '') + '</section></aside>' +
     '<main class="g-mid"><section class="pane pane-plan" data-sc="plan">' + planHtml(p, v) + '</section>' +
     '<div class="gobar">' + (gp ? '<div class="gopk m-only">' + gp + '</div>' : '') + (v.auto ? '<button class="btn ghost" data-a="auto">남은 시즌 자동 진행</button>' : '') + '<button class="btn" data-a="go">' + esc(v.btn || '진행') + '</button></div>' +
@@ -3856,7 +3911,7 @@ function renderMain() {
     (st && st.d ? '<p class="styled">' + esc(tidy(st.d)) + '</p>' : '') + '<div class="legend">파란 막대는 포지션 핵심 능력, 오른쪽 숫자는 지난 턴 대비 변화</div><div class="sgrid">' + statsHtml(p) + '</div></section>' + adSlot('m-inline') +
     '<section class="pane pane-rec" data-sc="rec">' +
     '<h3 class="h"><span>경력 기록</span>' + (mbtn ? '<span class="m-only">' + mbtn + '</span>' : '') + '</h3>' + histTable(p) + '<div class="m-only"><h3 class="h"><span>최근 결과</span></h3>' + logsBlock() + '<div class="links">' + links + '</div></div></section></aside>' +
-    '<nav class="mnav">' + MTABS.map(function (t) { return '<button data-a="mtab" data-v="' + t[0] + '" class="' + (S.mtab === t[0] ? 'on' : '') + '" aria-current="' + (S.mtab === t[0]) + '">' + t[1] + '</button>'; }).join('') + '</nav></div>';
+    '<nav class="mnav">' + MTABS.map(function (t) { return '<button data-a="mtab" data-v="' + t[0] + '" class="' + (S.mtab === t[0] ? 'on' : '') + '" aria-current="' + (S.mtab === t[0]) + '">' + t[1] + (t[0] === 'wallet' ? sb : '') + '</button>'; }).join('') + '</nav></div>';
   screen('main'); app.innerHTML = h + adSlot('side-left') + adSlot('side-right');
   fitPlan(); fitRec();
   Array.prototype.forEach.call(app.querySelectorAll('[data-sc]'), function (el) { var k = el.getAttribute('data-sc'); if (keep[k]) el.scrollTop = keep[k]; });
@@ -3930,7 +3985,8 @@ function advance(input) {
   var rp = resultParts(logs);
   // PC는 결과를 왼쪽 열에 늘 보여 주므로 평범한 달은 팝업 없이 넘어간다. 굵직한 소식이 있거나 사건이 이어지거나 게임이 끝나면 팝업을 띄운다.
   if (logs.length && (!isWide() || rp.n || E.event(p) || p.phase === 'end')) {
-    openModal(rp.top + (rp.rest.length ? '<h3>' + (ttl ? esc(plain(ttl)) + ' 결과' : '결과') + '</h3>' + logsHtml(rp.rest) : '') + '<button class="btn" data-a="next">확인</button>', rp.lead ? 'stage' : '');
+    var ut = null; try { ut = p.phase !== 'end' ? tipOf(p, E.view(p)) : null; } catch (e) { ut = null; }
+    openModal(rp.top + (rp.rest.length ? '<h3>' + (ttl ? esc(plain(ttl)) + ' 결과' : '결과') + '</h3>' + logsHtml(rp.rest) : '') + (ut && ut.urgent ? tipHtml(ut) : '') + '<button class="btn" data-a="next">확인</button>', rp.lead ? 'stage' : '');
     leadSweep(rp.lead); S.bump = mileCount(p) > mc0;
   } else next();
 }
@@ -3955,7 +4011,8 @@ function choose(i) {
 }
 function trade(fn, id) {
   var r; try { r = fn(S.p, id); } catch (e) { r = { ok: false, msg: '처리하지 못했다.' }; }
-  save(); toast(r && r.msg ? r.msg : (r && r.ok ? '완료' : '할 수 없다'), r && r.ok); renderMain();
+  save(); toast(r && r.msg ? tidy(r.msg) : (r && r.ok ? '완료' : '할 수 없다'), r && r.ok); renderMain();
+  var mt = modal.querySelector('.tip'); if (mt && r && r.ok) mt.parentNode.removeChild(mt);
   if (S.wm && isWide()) { var sh = modal.querySelector('.sheet'), y = sh ? sh.scrollTop : 0; if (sh) { sh.innerHTML = walletHtml(); sh.scrollTop = y; } }
 }
 
@@ -4009,7 +4066,7 @@ function onClick(ev) {
     case 'new': S.c = { name: '', y: 2010, m: 5, d: 5, pos: null, answers: [], seed: newSeed() }; renderCreate(); top(); break;
     case 'new2': renderCreate(); top(); break;
     case 'title': renderTitle(); break;
-    case 'continue': S.p = load(); if (!S.p) { renderTitle(); break; } S.bump = false; S.prev = null; S.prevOvr = null; S.picks = []; S.open = null; S.logs = []; S.logHist = []; S.mtab = 'plan'; S.resetScroll = true; if (S.p.phase !== 'end' && E.event(S.p)) { try { renderMain(); S.resetScroll = true; } catch (e) { /* next()가 다시 그린다 */ } } next(); break;
+    case 'continue': S.p = load(); if (!S.p) { renderTitle(); break; } S.bump = false; S.shopN = null; S.prev = null; S.prevOvr = null; S.picks = []; S.open = null; S.logs = []; S.logHist = []; S.mtab = 'plan'; S.resetScroll = true; if (S.p.phase !== 'end' && E.event(S.p)) { try { renderMain(); S.resetScroll = true; } catch (e) { /* next()가 다시 그린다 */ } } next(); break;
     case 'toPos': readCreate(); if (!S.c.name) S.c.name = '무명'; renderPos(); break;
     case 'pos': S.c.pos = v; S.c.answers = []; renderPrologue(); break;
     case 'pro': S.c.answers.push(+v); if (S.c.answers.length >= E.PROLOGUE.length) startGame(); else renderPrologue(); break;
@@ -4017,7 +4074,8 @@ function onClick(ev) {
     case 'tab': S.tab = v; renderMain(); break;
     case 'mtab': navGo(v); break;
     case 'auto': { var va = E.view(p), pa = S.picks.slice(); while (pa.length < (va.slots || 0)) pa.push('rest'); advance({ auto: true, picks: pa, plan: S.plan }); break; }
-    case 'wallet': walletModal(); break;
+    case 'wallet': shopSeen(S.p); save(); renderMain(); walletModal(); break;
+    case 'tipoff': { var tp = S.p; tp.tipOff = tp.tipOff || {}; tp.tipOff[v] = tipKey(tp); save(); var tm = modal.querySelector('.tip'); if (tm) tm.parentNode.removeChild(tm); renderMain(); break; }
     case 'miles': openModal(boardHtml(p), 'wide'); break;
     case 'roll': { readCreate(); var s0 = S.c.seed; do { S.c.seed = newSeed(); } while (S.c.seed === s0); updTalent(); break; }
     case 'fold': { var fs = modal.querySelector('.sheet'), fb = fs && fs.querySelector('.grab'); if (fs) { var fo = fs.classList.toggle('fold'); modal.classList.toggle('folded', fo); fb.setAttribute('aria-expanded', !fo); fb.firstChild.textContent = fo ? '펼치기' : '접기'; } break; }
@@ -4049,7 +4107,11 @@ document.addEventListener('change', function (ev) {
   c.y = +document.getElementById('by').value; c.m = +document.getElementById('bm').value; c.d = Math.min(+document.getElementById('bd').value, daysIn(c.y, c.m));
   if (id !== 'bd') renderCreate();
 });
-document.addEventListener('toggle', function (ev) { var d = ev.target; if (d.classList && d.classList.contains('grp') && S.open) S.open[d.getAttribute('data-cat')] = d.open; }, true);
+document.addEventListener('toggle', function (ev) {
+  var d = ev.target; if (!d.classList) return;
+  if (d.classList.contains('grp') && S.open) S.open[d.getAttribute('data-cat')] = d.open;
+  if (d.classList.contains('wald') && d.open && S.p) { var bd = d.querySelector('summary .mbadge'); if (bd) { shopSeen(S.p); save(); S.shopN = 0; Array.prototype.forEach.call(app.querySelectorAll('.wald summary .mbadge, .mnav .mbadge'), function (x) { x.parentNode.removeChild(x); }); } }
+}, true);
 
 if (MQ) { var onMQ = function () { if (S.p && /\bmain\b/.test(app.className)) renderMain(); }; if (MQ.addEventListener) MQ.addEventListener('change', onMQ); else if (MQ.addListener) MQ.addListener(onMQ); }
 if (!E) app.innerHTML = '<p style="padding:24px">게임 엔진을 불러오지 못했습니다.</p>'; else renderTitle();
