@@ -80,6 +80,11 @@ button:focus-visible, summary:focus-visible, input:focus-visible, select:focus-v
 .bases .b3 { right: 73%; top: 60.7%; transform: translateY(-50%); text-align: right; }
 .bases .b4 { left: 50%; top: 87.4%; transform: translateX(-50%); text-align: center; }
 .title .btns { display: grid; gap: 10px; margin-top: 12px; }
+.tlinks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+.tl { min-height: 54px; padding: 7px 4px 6px; border: 1.5px solid var(--rule); border-radius: 8px; background: var(--paper); color: var(--ink); text-align: center; }
+.tl b { display: block; font-size: 13.5px; font-weight: 700; white-space: nowrap; }
+.tl span { display: block; margin-top: 1px; font-family: var(--num); font-size: 15px; font-weight: 600; line-height: 1.2; color: var(--brand); white-space: nowrap; }
+.tl:active { background: var(--tint); }
 .btn.tcont { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; min-height: 58px; padding: 7px 16px; }
 .btn.tcont b { font-size: 16px; font-weight: 800; }
 .btn.tcont .cs { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 8px; font-size: 12px; font-weight: 500; opacity: .86; }
@@ -345,6 +350,7 @@ details.grp summary .avg { font-size: 11.5px; font-weight: 500; }
 .big.k-bronze { background: var(--tint); } .big.k-bronze .bh { color: var(--brand); }
 .big.k-news { background: var(--ink); color: #fff; } .big.k-news .bt { background: var(--hi); color: var(--hi-ink); }
 .big.k-bad { background: var(--red); color: #fff; } .big.k-bad .bt { background: #fff; color: var(--red); }
+.big.k-chal { background: var(--ink); color: #fff; } .big.k-chal .bt { background: var(--hi); color: var(--hi-ink); } .big.k-chal .bh { color: var(--hi); }
 .big.k-good { background: var(--brand-t); color: var(--brand-d); } .big.k-good .bt { background: var(--brand); }
 .big.lead .bt { animation: tagin .28s var(--ease-out) .05s both; }
 .big.lead .bh { animation: slam .46s cubic-bezier(.2, .9, .3, 1.15) .12s both; }
@@ -437,6 +443,42 @@ details.grp summary .avg { font-size: 11.5px; font-weight: 500; }
 .hl b { font-weight: 700; word-break: keep-all; overflow-wrap: anywhere; } .hl b i { font-style: normal; font-weight: 500; color: var(--dim); font-size: 12px; }
 .hl li.t-gold b { background: linear-gradient(transparent 55%, var(--hi) 55%); }
 .endbtns { display: grid; gap: 9px; padding: 0 14px 8px; }
+.hofnote { margin: 16px 0 8px; padding: 14px 16px 13px; background: var(--hi); color: var(--hi-ink); border-radius: 8px; }
+.hofnote b { display: block; font-family: var(--disp); font-weight: 800; font-synthesis: none; font-size: 23px; line-height: 1.2; }
+.hofnote p { margin: 5px 0 0; font-size: 13.5px; font-weight: 600; line-height: 1.5; word-break: keep-all; }
+/* 명예의 전당·도전 과제·저장 */
+.snote { margin: 0 0 4px; font-size: 13px; color: var(--dim); line-height: 1.55; word-break: keep-all; }
+.mrow { margin-top: 16px; }
+.hbest { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.hbest > div { min-width: 0; padding: 8px 11px 9px; background: var(--tint); border-radius: 6px; }
+.hbest small { display: block; font-size: 11.5px; font-weight: 700; color: var(--dim); }
+.hbest b { display: block; font-family: var(--num); font-size: 25px; font-weight: 700; line-height: 1.12; }
+.hbest span { display: block; font-size: 12.5px; font-weight: 600; overflow-wrap: anywhere; }
+.hbest .none b, .hbest .none span { color: var(--gray); font-weight: 500; }
+.hlist { list-style: none; margin: 16px 0 0; padding: 0; border-top: 2px solid var(--ink); }
+.hlist li { display: flex; align-items: center; gap: 11px; padding: 10px 0; border-bottom: 1px solid var(--hair); }
+.hg { flex: none; width: 40px; height: 40px; display: grid; place-items: center; border: 2px solid var(--red); border-radius: 50%; color: var(--red); font-family: var(--disp); font-weight: 800; font-synthesis: none; font-size: 17px; line-height: 1; }
+.hg.g-S { background: var(--red); color: #fff; } .hg.g-C, .hg.g-D, .hg.g-F { border-color: var(--gray); color: var(--dim); }
+.hm { flex: 1; min-width: 0; } .hm > b { font-size: 15.5px; font-weight: 800; } .hm .ht { margin-left: 7px; font-size: 12.5px; font-weight: 700; color: var(--brand); }
+.hm p { margin: 1px 0 0; display: flex; flex-wrap: wrap; gap: 0 9px; font-size: 12.5px; color: var(--dim); }
+.hm p.hs { font-family: var(--num); font-size: 15px; font-weight: 600; color: var(--ink); } .hm p.ha { font-size: 12px; color: var(--warn); font-weight: 600; }
+.hw { flex: none; text-align: right; } .hw b { display: block; font-family: var(--num); font-size: 23px; font-weight: 700; line-height: 1; } .hw small { display: block; font-size: 10.5px; font-weight: 700; color: var(--dim); }
+.hends { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.hends li { padding: 3px 9px 4px; border: 1px solid var(--ink); border-radius: 6px; font-size: 12.5px; font-weight: 700; }
+.hends li i { font-style: normal; font-family: var(--disp); font-weight: 800; font-synthesis: none; margin-right: 6px; color: var(--red); }
+.hends li.off { border: 1px dashed var(--gray); color: var(--faint); font-weight: 500; } .hends li.off i { color: var(--gray); }
+.clist { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.clist li { min-width: 0; padding: 8px 11px 9px; border: 1px dashed var(--gray); border-radius: 6px; color: var(--dim); }
+.clist b { display: block; font-size: 14px; font-weight: 600; } .clist span { display: block; font-size: 12.5px; line-height: 1.4; word-break: keep-all; }
+.clist small { display: block; margin-top: 3px; font-size: 11.5px; font-weight: 700; }
+.clist li.on { border: 1px solid var(--hi); border-left-width: 6px; padding-left: 10px; background: var(--hi-t); color: var(--hi-ink); } .clist li.on b { font-weight: 800; color: var(--ink); }
+.svl { list-style: none; margin: 4px 0 10px; padding: 0; border-top: 2px solid var(--ink); }
+.svl li { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--hair); }
+.sinfo { flex: 1; min-width: 0; } .sinfo small { display: block; font-size: 11.5px; font-weight: 700; color: var(--dim); } .sinfo b { font-size: 15.5px; font-weight: 800; } .sinfo b.emp { font-weight: 500; color: var(--faint); }
+.sinfo p { margin: 1px 0 0; display: flex; flex-wrap: wrap; gap: 0 9px; font-size: 12.5px; color: var(--dim); }
+.sbtns { flex: none; display: flex; gap: 6px; } .sbtns .btn.sm { min-height: 40px; white-space: nowrap; }
+.sback { margin: 14px 0 0; padding: 12px 13px 13px; background: var(--tint); border-radius: 8px; } .sback h4 { margin: 0; font-size: 13.5px; font-weight: 800; } .sback p { margin: 3px 0 10px; font-size: 12.5px; color: var(--dim); line-height: 1.55; word-break: keep-all; }
+.brow { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; } .brow .btn.sm { width: 100%; padding-left: 6px; padding-right: 6px; }
 .adrow:empty { display: none; }
 
 /* ───────── 광고 자리(ADS.on일 때만 그려진다) ───────── */
@@ -510,7 +552,9 @@ details.grp summary .avg { font-size: 11.5px; font-weight: 500; }
   .title h1 { font-size: 184px; } .title .lead { font-size: 30px; margin-top: 18px; } .title .tdesc { font-size: 17px; margin-top: 12px; }
   .tfield { grid-area: field; width: 100%; max-width: 540px; justify-self: end; align-self: center; margin: 0; }
   .bases b { font-size: 27px; } .bases span { font-size: 14px; margin-top: 2px; }
-  .title .btns { grid-area: btns; grid-auto-flow: column; grid-auto-columns: 1fr; max-width: 460px; margin: 0 0 10px; }
+  .tact { grid-area: btns; max-width: 460px; margin: 0 0 10px; }
+  .title .btns { grid-auto-flow: column; grid-auto-columns: 1fr; margin: 0; }
+  .tl:hover { background: var(--tint); }
   .tfeat { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 34px; }
   .tfeat li { border-bottom: 0; padding: 14px 18px 0 0; } .tfeat li + li { border-left: 1px solid var(--rule); padding-left: 18px; }
   /* 대시보드 */
@@ -523,7 +567,7 @@ details.grp summary .avg { font-size: 11.5px; font-weight: 500; }
   .game .top { padding: 12px 14px 10px; } .top h2 { font-size: 19px; } .top .ovr b { font-size: 36px; }
   .status { flex: none; border-bottom: 1px solid var(--rule); }
   .g-left .info.pad { flex: none; }
-  .links { padding: 0 14px 12px; flex: none; } .links .btn.sm { min-height: 32px; font-size: 12.5px; padding: 3px 10px; }
+  .links { padding: 0 14px 12px; flex: none; } .links .btn.sm { min-height: 32px; font-size: 12.5px; padding: 3px 10px; } .g-left .links .btn.sm { flex: 1 1 auto; }
   .g-left .tip { font-size: 12.5px; } .g-left .tip .btn.sm { min-height: 32px; font-size: 12.5px; padding: 3px 10px; }
   .inlog { flex: 1 1 0; min-height: 0; overflow-y: auto; padding: 10px 14px 12px; border-top: 1px solid var(--rule); background: var(--paper); }
   .inlog .logs li { font-size: 12.5px; padding: 5px 0; } .inlog .logs li.news { font-size: 13px; }
@@ -577,7 +621,9 @@ details.grp summary .avg { font-size: 11.5px; font-weight: 500; }
   .mast .name .sclogo { width: 250px; } .mast .meta { font-size: 12.5px; }
   .paper h1 { font-size: 54px; line-height: 1.12; } .paper .copy { font-size: 18px; }
   .verdict .g { width: 84px; height: 84px; font-size: 38px; }
-  .endbtns { grid-template-columns: 1fr 1fr; padding: 0 48px 8px; max-width: 620px; margin: 0 auto; }
+  .endbtns { grid-template-columns: repeat(3, 1fr); padding: 0 48px 8px; max-width: 760px; margin: 0 auto; }
+  .hofnote { margin: 22px 0 14px; padding: 18px 22px 17px; } .hofnote b { font-size: 28px; } .hofnote p { font-size: 14.5px; }
+  .hbest { grid-template-columns: repeat(3, minmax(0, 1fr)); } .sheet.wide .clist { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .app.ending .rec { max-height: none; }
   .app.ending .rtbl { font-size: 16px; } .app.ending .rtbl th, .app.ending .rtbl td { height: 29px; padding: 0 8px; } .app.ending .rtbl thead th { font-size: 11.5px; }
 }
@@ -1333,7 +1379,7 @@ function changeTeam(p, idx, needAdj) {
   if (p.sea && p.sea.seg > 0) { const s = p.sea, n = s.seg; s.w = 0; s.l = 0; s.t = 0; s.ow = s.ow.map(() => 0); s.tq = (pr.str - .5) * .2 + rnd(-.03, .03); for (let i = 0; i < n; i++) teamSeg(p, i, 0); } // 시즌 중 이적: 새 팀의 성적으로 바꾼다
 }
 function faSal(p, sal) { return Math.max(lgOf(p).minSal, p.pro.lg === 'KBO' ? Math.min(sal, 420000) : sal); }
-function signFA(p, sal, yrs) { const pr = p.pro; sal = faSal(p, sal); pr.sal = sal; pr.con = yrs; pr.svcFA = 0; pr.expired = 0; pr.faDone = (pr.faDone || 0) + 1; p.flags.signY = p.year; const b = Math.round(sal * yrs * .25); p.money += b; p.earn += b; p.flags.faSkip = 0; return b; }
+function signFA(p, sal, yrs) { const pr = p.pro; sal = faSal(p, sal); pr.sal = sal; pr.con = yrs; pr.svcFA = 0; pr.expired = 0; pr.faDone = (pr.faDone || 0) + 1; p.flags.signY = p.year; const b = Math.round(sal * yrs * .25); p.money += b; p.earn += b; p.flags.faSkip = 0; p.car.faMax = Math.max(p.car.faMax || 0, sal * yrs); return b; }
 function goAbroad(p, lg, posted) {
   const pr = p.pro, M = lg === 'MLB', o = ovr(p) + (isP(p) ? 0 : 4), old = pr.team;
   // MLB: 2년 450만 달러 ~ 6년 1억 1,300만 달러 범위
@@ -2328,6 +2374,61 @@ function choose(p, i) {
   pruneQ(p); scanMiles(p);
   return jf(r);
 }
+// ───────── 도전 과제·명예의 전당 ─────────
+// 판정은 선수 한 명의 현재 상태만 본다(한 번 이루면 화면 쪽 저장소에 남는다). 묶음: 첫걸음 / 스타 / 대기록 / 다른 길
+const TITLES = ['홈런왕', '타격왕', '타점왕', '도루왕', '다승왕', '평균자책점 1위', '탈삼진왕', '세이브왕', '홀드왕'];
+const CHAL = [
+  ['pro', '첫걸음', '프로 입단', '지명을 받든 육성선수든, 프로 유니폼을 입는다', (p, x) => !!p.pro],
+  ['debut', '첫걸음', '1군 데뷔', '1군 경기에 한 번이라도 나선다', (p, x) => !!x.c.debut],
+  ['starter', '첫걸음', '주전 확정', '한 시즌을 주전으로 뛴다', (p, x) => x.c.st >= 1],
+  ['sal1', '첫걸음', '억대 연봉', '연봉 1억원을 넘긴다', (p, x) => x.ms('sal1')],
+  ['hs4', '첫걸음', '전국 4강', '고교 전국대회에서 4강 이상에 오른다', (p, x) => (p.hs || []).some(h => /^(우승|준우승|4강)$/.test(h.st))],
+  ['po1', '첫걸음', '가을 냄새', '가을야구 무대를 밟는다', (p, x) => x.ms('po1')],
+  ['hsWin', '스타', '고교 정상', '고교 전국대회에서 우승한다', (p, x) => (p.hs || []).some(h => h.st === '우승')],
+  ['roy', '스타', '최고의 신인', '신인왕을 받는다', (p, x) => x.aw('신인왕') >= 1],
+  ['as1', '스타', '별들의 무대', '올스타에 뽑힌다', (p, x) => x.aw('올스타') >= 1],
+  ['draft1', '스타', '1라운더', '드래프트 1라운드에 지명된다', (p, x) => x.ms('draft1')],
+  ['title', '스타', '타이틀 홀더', '개인 타이틀을 하나라도 딴다', (p, x) => TITLES.some(k => x.aw(k) >= 1)],
+  ['gg', '스타', '황금 장갑', '골든글러브를 받는다', (p, x) => Object.keys(x.c.aw).some(k => /골든글러브/.test(k))],
+  ['champ', '스타', '우승 반지', '소속팀이 우승한다', (p, x) => x.champ >= 1],
+  ['fa100', '스타', '100억 계약', 'FA 총액 100억원 이상에 도장을 찍는다', (p, x) => (x.c.faMax || 0) >= 1000000],
+  ['mvp', '대기록', '리그의 주인', '정규시즌 MVP를 받는다', (p, x) => x.aw('MVP') >= 1],
+  ['dynasty', '대기록', '왕조의 일원', '우승을 세 번 한다', (p, x) => x.champ >= 3],
+  ['war50', '대기록', '전설의 반열', '통산 WAR 50을 쌓는다', (p, x) => x.c.war >= 50],
+  ['b2000', '대기록', '2,000안타', '타자로 통산 2,000안타를 친다', (p, x) => !x.P && x.c.h >= 2000],
+  ['b300', '대기록', '300홈런', '타자로 통산 300홈런을 친다', (p, x) => !x.P && x.c.hr >= 300],
+  ['b3030', '대기록', '30-30 클럽', '한 시즌 30홈런과 30도루를 함께 한다', (p, x) => x.ms('s3030')],
+  ['p150', '대기록', '150승', '투수로 통산 150승을 올린다', (p, x) => x.P && x.c.w >= 150],
+  ['p200sv', '대기록', '200세이브', '투수로 통산 200세이브를 올린다', (p, x) => x.P && x.c.sv >= 200],
+  ['p20w', '대기록', '20승 투수', '한 시즌 20승을 올린다', (p, x) => x.ms('s20w')],
+  ['mlb', '대기록', '빅리거', '메이저리그 경기에 나선다', (p, x) => x.ms('mlb')],
+  ['gold', '대기록', '태극마크 금메달', '국가대표로 금메달을 딴다', (p, x) => !!p.flags.gold],
+  ['gradeS', '대기록', '박수 칠 때 떠나다', 'S등급 이상으로 은퇴한다', (p, x) => p.phase === 'end' && /^S/.test(ending(p).grade)],
+  ['dev', '다른 길', '세 자릿수 등번호의 반란', '육성선수로 입단해 주전이 된다', (p, x) => !!p.flags.dev && x.c.st >= 1],
+  ['indie', '다른 길', '돌아온 길', '독립리그를 거쳐 1군에 데뷔한다', (p, x) => !!p.flags.indie && !!x.c.debut],
+  ['col', '다른 길', '대학에서 다시', '대학을 거쳐 프로 주전이 된다', (p, x) => !!p.flags.col && x.c.st >= 1],
+  ['late', '다른 길', '대기만성', '만 28세가 넘어 처음 주전이 된다', (p, x) => x.c.firstSt >= 28],
+  ['back', '다른 길', '수술대에서 마운드로', '큰 수술을 받고 1군에 복귀한다', (p, x) => x.ms('back')],
+  ['one', '다른 길', '원클럽맨', '한 팀에서만 1군 10시즌을 뛴다', (p, x) => x.c.teams.length === 1 && x.c.s1 >= 10],
+  ['iron', '다른 길', '마흔의 현역', '만 40세에도 1군에서 뛴다', (p, x) => p.hist.some(h => h.top && h.age >= 40)],
+  ['brain', '다른 길', '공부하는 선수', '학업 80 이상으로 프로에 입단한다', (p, x) => !!p.pro && p.study >= 80],
+  ['giver', '다른 길', '나누는 손', '기부와 재단으로 10억원을 내놓는다', (p, x) => (x.c.don || 0) >= 100000],
+  ['rich', '다른 길', '100억 자산가', '자산 100억원을 모은다', (p, x) => assetsOf(p).total >= 1000000]
+];
+function chalCtx(p) { const c = p.car; return { c, P: isP(p), aw: k => c.aw[k] || 0, ms: k => (p.miles || []).some(m => m.k === k), champ: Object.keys(c.aw).filter(k => / 우승$/.test(k) && k !== '홈런 더비 우승').reduce((a, k) => a + c.aw[k], 0) }; }
+const CHALS = CHAL.map(a => ({ id: a[0], g: a[1], n: a[2], d: a[3] }));
+function challenges(p) { const x = chalCtx(p); return CHAL.filter(a => { try { return !!a[4](p, x); } catch (e) { return false; } }).map(a => a[0]); }
+// 명예의 전당에 남기는 한 줄 기록(은퇴한 뒤에 부른다)
+function record(p) {
+  const c = p.car, P = isP(p), e = ending(p);
+  return { name: p.name, pos: p.pos, thr: p.tal.thr, bat: p.tal.bat, y0: p.hist.length ? p.hist[0].y : p.year, y1: p.year, age: p.age, end: e.id, title: e.title, grade: e.grade, head: e.head, pro: !!p.pro, P, debut: !!c.debut,
+    war: Math.round(c.war * 10) / 10, g: c.g, s1: c.s1, sum: e.sum, teams: c.teams.slice(), aws: e.aws, peak: Math.round(Math.max(c.peak || 0, ovr(p)) * 10) / 10, earn: p.earn, assets: e.assetTotal, miles: (p.miles || []).length,
+    w: P ? c.w : null, sv: P ? c.sv : null, k: P ? c.k : null, era: P && c.ip ? Math.round(c.er * 900 / c.ip) / 100 : null, h: P ? null : c.h, hr: P ? null : c.hr, rbi: P ? null : c.rbi, sb: P ? null : c.sb, avg: !P && c.ab ? Math.round(c.h * 1000 / c.ab) / 1000 : null };
+}
+// 엔딩 도감용 목록(ending()의 갈래와 같은 순서)
+const ENDS = [['goat', '전설 (GOAT)', 'S+'], ['mlb', '메이저리거', 'S'], ['retired_no', '영구결번', 'S'], ['legend', '리그의 전설', 'S'], ['franchise', '프랜차이즈 스타', 'A'], ['star', '슈퍼스타', 'A'], ['devmyth', '육성선수 신화', 'A'],
+  ['sangmu', '상무 재기 신화', 'B+'], ['late', '대기만성', 'B+'], ['glass', '비운의 천재', 'B'], ['flash', '반짝 스타', 'B'], ['regular', '든든한 주전', 'B'], ['journey', '저니맨', 'C+'], ['backup', '백업 인생', 'C'],
+  ['coffee', '커피 한 잔', 'D'], ['minor', '2군의 별', 'D'], ['undrafted', '미지명', 'F'], ['quit', '꿈을 접다', 'F']].map(a => ({ id: a[0], title: a[1], grade: a[2] }));
 // ───────── 엔딩 ─────────
 function ending(p) {
   const c = p.car, w = c.war, one = c.teams.length === 1, n = p.name, P = isP(p);
@@ -2416,7 +2517,7 @@ function style(p) {
 // 외부 이벤트 팩 등록: events_extra.js 등이 사용. def = {id, pool:'school'|'season'|'off', max, cond, title, text, choices}
 function registerEvents(list) { list.forEach(d => { if (!d || !d.id || EV[d.id]) return; EV[d.id] = d; (d.pool === 'school' ? [SCHOOL_EV] : d.pool === 'season' ? [SEASON_EV] : d.pool === 'off' ? [OFF_EV] : d.pool === 'sangmu' ? [SANGMU_EV] : d.pool === 'active' ? [ACTIVE_EV] : d.pool === 'ama' ? [AMA_EV] : d.pool === 'rehab' ? [REHAB_EV] : [SEASON_EV, OFF_EV]).forEach(pool => { if (!pool.includes(d.id)) pool.push(d.id); }); }); }
 const H = { grow, add, keyGrow, stressAdd, fatAdd, fameAdd, rnd, ri, chance, pick, clamp, won, f1, isP, ovr, keys, zod, schoolInjury, changeTeam, isStarter, roleOf, STAT, POS, TEAMS, own, hasAgent, married, lgOf, effOvr, roleName, teamLabel, inMinors, netPay, MLB_TEAMS, NPB_TEAMS };
-const Engine = { takeMiles, mileBoard, hsSummary, hsText, registerEvents, H, EV, style, AGE_INFO, STAT, CAT, POS, GATE, PITCHES, sv, keys, NO_LEFTY, ZODIAC, TYPE_INFO, PROLOGUE, PLANS, SHOP, LG, POOLS: { school: SCHOOL_EV, season: SEASON_EV, off: OFF_EV }, makeTalent, newGame, ovr, view, step: stepP, event, choose, ending, buy, cancel, won, f1, isP, roleOf, isStarter, setRandom: f => { R = f; } };
+const Engine = { CHALS, ENDS, challenges, record, takeMiles, mileBoard, hsSummary, hsText, registerEvents, H, EV, style, AGE_INFO, STAT, CAT, POS, GATE, PITCHES, sv, keys, NO_LEFTY, ZODIAC, TYPE_INFO, PROLOGUE, PLANS, SHOP, LG, POOLS: { school: SCHOOL_EV, season: SEASON_EV, off: OFF_EV }, makeTalent, newGame, ovr, view, step: stepP, event, choose, ending, buy, cancel, won, f1, isP, roleOf, isStarter, setRandom: f => { R = f; } };
 if (typeof module !== 'undefined' && module.exports) module.exports = Engine; else root.Engine = Engine;
 })(typeof window !== 'undefined' ? window : globalThis);
 
@@ -3412,6 +3513,19 @@ function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function
 function load() { try { var s = localStorage.getItem(KEY); return s ? JSON.parse(s) : null; } catch (e) { return null; } }
 function save() { try { if (S.p) localStorage.setItem(KEY, JSON.stringify(S.p)); } catch (e) { /* iframe 제한 등 */ } }
 function wipe() { try { localStorage.removeItem(KEY); } catch (e) { /* 무시 */ } }
+// 기기에 쌓이는 기록(명예의 전당·도전 과제)과 저장 칸. 진행 중인 판(KEY)과는 따로 둔다.
+var MKEY = 'callup-meta-v1', SKEY = 'callup-slot-', NSLOT = 3;
+function lsGet(k) { try { var s = localStorage.getItem(k); return s ? JSON.parse(s) : null; } catch (e) { return null; } }
+function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
+function meta() { if (!S.meta) { var m = lsGet(MKEY); m = m && typeof m === 'object' && !Array.isArray(m) ? m : {}; m.hof = Array.isArray(m.hof) ? m.hof.filter(function (r) { return r && typeof r === 'object'; }) : []; m.ch = m.ch && typeof m.ch === 'object' ? m.ch : {}; m.ends = m.ends && typeof m.ends === 'object' ? m.ends : {}; S.meta = m; } return S.meta; }
+function metaSave() { return lsSet(MKEY, meta()); }
+function newCid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
+function validSave(p) { return !!(p && typeof p === 'object' && p.s && p.tal && p.car && Array.isArray(p.hist) && typeof p.phase === 'string'); }
+function slotGet(i) { var d = lsGet(SKEY + i); return d && validSave(d.p) ? d : null; }
+function slotList() { var a = [], i; for (i = 1; i <= NSLOT; i++) a.push(slotGet(i)); return a; }
+function stamp(at) { var d = new Date(+at || 0), z = function (n) { return (n < 10 ? '0' : '') + n; }; return isNaN(d) ? '' : (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + z(d.getHours()) + ':' + z(d.getMinutes()); }
+function dayOf(at) { var d = new Date(+at || 0); return isNaN(d) ? '' : d.getFullYear() + '.' + (d.getMonth() + 1) + '.' + d.getDate(); }
+function onScr(n) { return new RegExp('\\bscr-' + n + '\\b').test(root.className); }
 function pct(v) { return Math.max(0, Math.min(100, v)); }
 var HAND = { L: '좌', R: '우', S: '양' };
 function handTxt(t) { return HAND[t.thr] + '투' + HAND[t.bat] + '타'; }
@@ -3561,13 +3675,13 @@ function resultParts(logs) {
   top = cand.filter(function (b) { return b.pr <= 4; }).slice(0, 3);
   if (!top.length && cand.length) top = [cand[0]];
   top.forEach(function (b) { drop[b.i] = 1; });
-  return { n: cand.length, lead: top[0] || null, top: bigHtml(top), rest: logs.filter(function (l, i) { return !drop[i]; }) };
+  return { n: cand.length, lead: top[0] || null, items: top, top: bigHtml(top), rest: logs.filter(function (l, i) { return !drop[i]; }) };
 }
 function bigHtml(items) {
   if (!items.length) return '';
   return '<div class="bigs">' + items.map(function (b, i) {
     var n = b.t.length;
-    return '<div class="big k-' + esc(b.kind) + (i ? ' sub' : ' lead') + '"><span class="bt">' + esc(b.tag) + '</span>' + (b.y ? '<span class="by">' + esc(b.y) + '<i>만 ' + esc(b.age) + '세</i></span>' : '') +
+    return '<div class="big k-' + esc(b.kind) + (i ? ' sub' : ' lead') + '"><span class="bt">' + esc(b.tag) + '</span>' + (b.y ? '<span class="by">' + esc(b.y) + '<i>만 ' + esc(b.age) + '세</i></span>' : b.cnt ? '<span class="by">' + esc(b.cnt) + '</span>' : '') +
       '<b class="bh ' + (n <= 8 ? 'x1' : n <= 14 ? 'x2' : 'x3') + '">' + esc(b.t) + '</b>' + (b.d ? '<span class="bd">' + esc(b.d) + '</span>' : '') + '</div>';
   }).join('') + '</div>';
 }
@@ -3664,15 +3778,17 @@ function renderTitle() {
     '<path d="M200 296 275 221 200 146 125 221Z" fill="none" stroke="#ffd400" stroke-width="3.5" stroke-linejoin="round"/>' +
     '<g fill="#ffd400">' + tri + '237.5 258.5) rotate(45)"/>' + tri + '237.5 183.5) rotate(-45)"/>' + tri + '162.5 183.5) rotate(-135)"/>' + tri + '162.5 258.5) rotate(135)"/>' +
     base + '275 221) rotate(45)"/>' + base + '200 146) rotate(45)"/>' + base + '125 221) rotate(45)"/><path d="M191 290h18v8l-9 9-9-9z"/></g></svg>';
+  var mt = meta(), nh = mt.hof.length, ns = slotList().filter(Boolean).length;
+  var tlinks = '<div class="tlinks"><button class="tl" data-a="hall"><b>명예의 전당</b><span>' + (nh ? nh + '명' : '아직 없음') + '</span></button><button class="tl" data-a="chals"><b>도전 과제</b><span>' + chalDone() + ' / ' + E.CHALS.length + '</span></button><button class="tl" data-a="saves"><b>불러오기</b><span>' + (ns ? '저장 ' + ns + '개' : '저장·백업') + '</span></button></div>';
   var bases = [['고교', '한 달에 세 칸'], ['드래프트', '1,200명 중 110명'], ['프로', '2군부터 FA까지'], ['은퇴', '신문 1면']];
   screen('title'); app.innerHTML = '<section class="title"><div class="twrap"><div class="thero"><div class="tlogo">' + logoSvg() + '</div>' +
     '<div class="thead"><h1>' + esc(GAME_TITLE) + '</h1><p class="lead"><span>' + esc(GAME_SUB) + '</span></p><p class="tdesc">' + esc(GAME_DESC) + '</p></div>' +
     '<div class="tfield">' + field + '<ol class="bases">' + bases.map(function (b, i) { return '<li class="b' + (i + 1) + '"><b>' + b[0] + '</b><span>' + b[1] + '</span></li>'; }).join('') + '</ol></div>' +
-    '<div class="btns">' + (cont ? '<button class="btn tcont" data-a="continue"><b>이어 하기</b><span class="cs">' + csum + '</span></button>' : '') +
-    '<button class="btn' + (cont ? ' ghost' : '') + '" data-a="new">새 게임</button></div></div>' +
+    '<div class="tact"><div class="btns">' + (cont ? '<button class="btn tcont" data-a="continue"><b>이어 하기</b><span class="cs">' + csum + '</span></button>' : '') +
+    '<button class="btn' + (cont ? ' ghost' : '') + '" data-a="new">새 게임</button></div>' + tlinks + '</div></div>' +
     '<ul class="tfeat"><li><b>재능은 주사위로 정해져요</b><span>마음에 들 때까지 몇 번이든 다시 뽑을 수 있어요.</span></li><li><b>한 달에 딱 세 가지</b><span>훈련도 휴식도 공부도 해야 하는데, 고를 수 있는 건 셋뿐이에요.</span></li><li><b>드래프트부터 메이저리그까지</b><span>2군, 상무, 방출, FA… 어떤 길을 걷게 될지는 키우기 나름이에요.</span></li><li><b>은퇴하는 날, 신문 1면에</b><span>내 선수의 통산 기록과 은퇴 기사를 만나 보세요.</span></li></ul>' +
     adSlot('title-bottom') +
-    '<p class="foot">등장하는 구단과 인물은 모두 가상입니다. 저장은 이 기기에만 남습니다.</p></div></section>';
+    '<p class="foot">등장하는 구단과 인물은 모두 가상입니다. 기록과 저장은 이 기기에만 남고, 백업 파일로 옮길 수 있습니다.</p></div></section>';
   top();
 }
 
@@ -3894,7 +4010,7 @@ function renderMain() {
   var sn = shopNew(p, v), sBump = false; if (modal.hidden) { sBump = S.shopN != null && sn > S.shopN; S.shopN = sn; }
   var sb = sn ? '<i class="mbadge' + (sBump ? ' bump' : '') + '" aria-label="새로 살 수 있는 항목 ' + sn + '개">' + sn + '</i>' : '';
   var mc = mileCount(p), mbtn = typeof E.mileBoard === 'function' ? '<button class="btn ghost sm mbtn" data-a="miles">기록실' + (mc ? '<i class="mbadge' + (bumpNow ? ' bump' : '') + '">' + mc + '</i>' : '') + '</button>' : '';
-  var links = mbtn + (v.canRetire ? '<button class="btn ghost sm" data-a="retire">은퇴 선언</button>' : '') + '<button class="btn ghost sm" data-a="quit">타이틀로</button>';
+  var links = mbtn + (v.canRetire ? '<button class="btn ghost sm" data-a="retire">은퇴 선언</button>' : '') + '<button class="btn ghost sm" data-a="saves">저장·메뉴</button>';
   h = '<div class="game" data-sc="game" data-mtab="' + esc(S.mtab) + '"><aside class="g-left" data-sc="left">' +
     '<header class="top" style="--tm:' + th[0] + ';--tm2:' + th[1] + '"><div class="hlogo">' + logoSvg() + '</div><div class="l1"><div class="hid"><h2>' + esc(plain(v.title)) + '</h2><p class="who"><b>' + esc(p.name) + '</b>' + (String(v.sub || '').indexOf(posName(p.pos)) >= 0 ? '' : '<span>' + esc(posName(p.pos)) + '</span>') + '<span>' + handTxt(p.tal) + '</span><span>만 ' + esc(p.age + (v.ageOff || 0)) + '세</span>' +
     (st && st.n ? '<span class="tag" title="' + esc(st.d || '') + '">' + esc(st.n) + '</span>' : '') + '</p>' + (sub.length ? '<p class="hsub">' + spans(sub) + '</p>' : '') + '</div>' +
@@ -3982,12 +4098,12 @@ function advance(input) {
   S.resetScroll = true; S.mtab = 'plan';
   if (p.phase !== 'end') { try { renderMain(); S.resetScroll = true; } catch (e) { /* 이벤트 처리 뒤 next()에서 다시 그린다 */ } }
   // PC는 결과를 가운데 패널에 상시 표시한다. 이벤트가 이어지거나 게임이 끝날 때만 모달로 먼저 보여준다.
-  var rp = resultParts(logs);
+  var rp = resultParts(logs), nc = chalItems(chalNew(p));
   // PC는 결과를 왼쪽 열에 늘 보여 주므로 평범한 달은 팝업 없이 넘어간다. 굵직한 소식이 있거나 사건이 이어지거나 게임이 끝나면 팝업을 띄운다.
-  if (logs.length && (!isWide() || rp.n || E.event(p) || p.phase === 'end')) {
+  if ((logs.length || nc.length) && (!isWide() || rp.n || nc.length || E.event(p) || p.phase === 'end')) {
     var ut = null; try { ut = p.phase !== 'end' ? tipOf(p, E.view(p)) : null; } catch (e) { ut = null; }
-    openModal(rp.top + (rp.rest.length ? '<h3>' + (ttl ? esc(plain(ttl)) + ' 결과' : '결과') + '</h3>' + logsHtml(rp.rest) : '') + (ut && ut.urgent ? tipHtml(ut) : '') + '<button class="btn" data-a="next">확인</button>', rp.lead ? 'stage' : '');
-    leadSweep(rp.lead); S.bump = mileCount(p) > mc0;
+    openModal(bigHtml(rp.items.concat(nc)) + (rp.rest.length ? '<h3>' + (ttl ? esc(plain(ttl)) + ' 결과' : '결과') + '</h3>' + logsHtml(rp.rest) : '') + (ut && ut.urgent ? tipHtml(ut) : '') + '<button class="btn" data-a="next">확인</button>', rp.lead || nc.length ? 'stage' : '');
+    leadSweep(rp.lead || (nc.length ? { kind: 'gold' } : null)); S.bump = mileCount(p) > mc0;
   } else next();
 }
 function next() {
@@ -4005,15 +4121,152 @@ function choose(i) {
   var r = E.choose(p, i), nm = typeof E.takeMiles === 'function' ? E.takeMiles(p) : []; save();
   if (r || nm.length) { if (!S.logHist.length) S.logHist.unshift({ t: '', logs: [] }); if (r) S.logHist[0].logs.push({ t: r, c: 'dim', head: ev.title }); nm.forEach(function (m) { m.c = 'mile'; S.logHist[0].logs.push(m); }); }
   if (p.phase !== 'end') { try { renderMain(); } catch (e) { /* 다음 화면에서 다시 그린다 */ } } // 선택 결과(이적·계약 등)를 시트 뒤 화면에 바로 반영
-  var rp = resultParts(nm);
-  openModal(rp.top + '<h3>' + esc(ev.title) + '</h3><p class="body result">' + esc(tidy(r || '')) + '</p>' + logsHtml(rp.rest) + '<button class="btn" data-a="next">계속</button>', rp.lead ? 'stage' : '');
-  leadSweep(rp.lead); if (nm.length) S.bump = true;
+  var rp = resultParts(nm), nc = chalItems(chalNew(p));
+  openModal(bigHtml(rp.items.concat(nc)) + '<h3>' + esc(ev.title) + '</h3><p class="body result">' + esc(tidy(r || '')) + '</p>' + logsHtml(rp.rest) + '<button class="btn" data-a="next">계속</button>', rp.lead || nc.length ? 'stage' : '');
+  leadSweep(rp.lead || (nc.length ? { kind: 'gold' } : null)); if (nm.length) S.bump = true;
 }
 function trade(fn, id) {
   var r; try { r = fn(S.p, id); } catch (e) { r = { ok: false, msg: '처리하지 못했다.' }; }
   save(); toast(r && r.msg ? tidy(r.msg) : (r && r.ok ? '완료' : '할 수 없다'), r && r.ok); renderMain();
   var mt = modal.querySelector('.tip'); if (mt && r && r.ok) mt.parentNode.removeChild(mt);
   if (S.wm && isWide()) { var sh = modal.querySelector('.sheet'), y = sh ? sh.scrollTop : 0; if (sh) { sh.innerHTML = walletHtml(); sh.scrollTop = y; } }
+}
+
+// ───────── 도전 과제·명예의 전당·저장 ─────────
+function chalDone() { var m = meta(); return E.CHALS.filter(function (c) { return m.ch[c.id]; }).length; }
+// 이번에 처음 이룬 도전 과제를 기기에 적고, 그 목록을 돌려준다.
+function chalNew(p) {
+  var m = meta(), got, out = [];
+  try { got = E.challenges(p); } catch (e) { return out; }
+  got.forEach(function (id) { if (!m.ch[id]) { m.ch[id] = { at: Date.now(), by: p.name, pos: p.pos }; out.push(id); } });
+  if (out.length) metaSave();
+  return out;
+}
+// 한 번에 여러 개를 이뤄도 알림 판은 하나로 묶는다(기념 기록 판과 같은 말이 되풀이되지 않게).
+function chalItems(ids) {
+  if (!ids.length) return [];
+  var by = {}; E.CHALS.forEach(function (c) { by[c.id] = c; });
+  return [{ kind: 'chal', tag: '도전 과제 달성', t: ids.map(function (id) { return by[id].n; }).join(', '), d: ids.length === 1 ? by[ids[0]].d : ids.length + '개를 한꺼번에 이뤘다.', cnt: chalDone() + ' / ' + E.CHALS.length }];
+}
+function chalsHtml() {
+  var m = meta(), groups = [], seen = {}, h;
+  E.CHALS.forEach(function (c) { if (!seen[c.g]) { seen[c.g] = []; groups.push(c.g); } seen[c.g].push(c); });
+  h = '<h3>도전 과제 <small class="mcnt">' + chalDone() + ' / ' + E.CHALS.length + '</small></h3><p class="snote">어느 선수로든 한 번 이루면 이 기기에 남아요. 포지션과 진로를 바꿔 가며 채워 보세요.</p>';
+  groups.forEach(function (g) {
+    var it = seen[g], dn = it.filter(function (c) { return m.ch[c.id]; }).length;
+    h += '<div class="mcat"><h4>' + esc(g) + ' <small>' + dn + ' / ' + it.length + '</small></h4><ul class="clist">' + it.map(function (c) {
+      var x = m.ch[c.id];
+      return '<li class="' + (x ? 'on' : 'off') + '"><b>' + esc(c.n) + '</b><span>' + esc(c.d) + '</span>' + (x ? '<small>' + esc(x.by || '') + (x.pos && E.POS[x.pos] ? ' ' + esc(posName(x.pos)) : '') + ' ' + esc(dayOf(x.at)) + '</small>' : '') + '</li>';
+    }).join('') + '</ul></div>';
+  });
+  return h + '<div class="mrow"><button class="btn" data-a="closeModal">닫기</button></div>';
+}
+// 은퇴한 선수를 명예의 전당에 올린다. 같은 선수(cid)는 한 줄만 남긴다.
+var BESTS = [['war', '통산 WAR', function (v) { return E.f1(v); }], ['earn', '누적 수입', function (v) { return E.won(v); }], ['h', '안타', null], ['hr', '홈런', null], ['w', '승', null], ['sv', '세이브', null]];
+function bestOf(list, k) { var b = null; list.forEach(function (r) { if (r.pro && typeof r[k] === 'number' && r[k] > 0 && (!b || r[k] > b[k])) b = r; }); return b; }
+function cm(v) { return String(Math.round(+v || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+function bestTxt(b, v) { return b[2] ? b[2](v) : cm(v); }
+function hofCommit(p) {
+  var m = meta(), r, i, others, isNew = true, recs = [];
+  if (!p.cid) { p.cid = newCid(); save(); }
+  try { r = E.record(p); } catch (e) { return null; }
+  r.cid = p.cid; r.at = Date.now();
+  others = m.hof.filter(function (x) { return x.cid !== p.cid; });
+  if (r.pro && others.some(function (x) { return x.pro; })) BESTS.forEach(function (b) { var o = bestOf(others, b[0]); if (typeof r[b[0]] === 'number' && r[b[0]] > 0 && (!o || r[b[0]] > o[b[0]])) recs.push(b[1] + ' ' + bestTxt(b, r[b[0]])); });
+  for (i = 0; i < m.hof.length; i++) if (m.hof[i].cid === p.cid) { r.at = m.hof[i].at || r.at; m.hof[i] = r; isNew = false; break; }
+  if (isNew) m.hof.push(r);
+  if (m.hof.length > 200) m.hof.splice(0, m.hof.length - 200);
+  var firstEnd = !m.ends[r.end]; m.ends[r.end] = 1;
+  metaSave();
+  return { r: r, n: m.hof.length, recs: recs, firstEnd: firstEnd, ends: Object.keys(m.ends).length };
+}
+function hofLine(r) {
+  if (!r.pro || !r.debut) return [r.pro ? '1군 기록 없음' : '프로 기록 없음', '최고 종합 ' + E.f1(+r.peak || 0)];
+  if (r.P) return [cm(r.w) + '승'].concat(+r.sv > 0 ? [cm(r.sv) + '세이브'] : [], ['ERA ' + (typeof r.era === 'number' ? r.era.toFixed(2) : '-'), cm(r.k) + '탈삼진']);
+  return ['타율 ' + (typeof r.avg === 'number' ? r.avg.toFixed(3).replace(/^0/, '') : '-'), cm(r.h) + '안타', cm(r.hr) + '홈런', cm(r.rbi) + '타점'];
+}
+function hallHtml() {
+  var m = meta(), hof = m.hof.slice(), seenN = E.ENDS.filter(function (e) { return m.ends[e.id]; }).length, h;
+  h = '<h3>명예의 전당 <small class="mcnt">' + hof.length + '</small></h3>';
+  if (!hof.length) h += '<p class="snote">아직 은퇴한 선수가 없어요. 한 선수의 야구 인생을 끝까지 지켜보면 통산 기록이 여기에 남아요.</p>';
+  else {
+    h += '<div class="hbest">' + BESTS.map(function (b) { var r = bestOf(hof, b[0]); return '<div' + (r ? '' : ' class="none"') + '><small>' + b[1] + '</small><b>' + (r ? esc(bestTxt(b, r[b[0]])) : '-') + '</b><span>' + (r ? esc(r.name) : '아직 없음') + '</span></div>'; }).join('') + '</div>';
+    hof.sort(function (a, b) { return (b.pro ? 1 : 0) - (a.pro ? 1 : 0) || (+b.war || 0) - (+a.war || 0) || (+b.peak || 0) - (+a.peak || 0); });
+    h += '<ol class="hlist">' + hof.map(function (r) {
+      var g = String(r.grade || ''), aw = Array.isArray(r.aws) ? r.aws : [];
+      return '<li><span class="hg g-' + esc(g.charAt(0)) + '">' + esc(g) + '</span><div class="hm"><b>' + esc(r.name) + '</b><span class="ht">' + esc(r.title) + '</span>' +
+        '<p>' + spans([E.POS[r.pos] ? posName(r.pos) : '', (r.y0 && r.y1 && r.y0 !== r.y1 ? r.y0 + '~' + r.y1 : r.y1 || ''), r.pro && Array.isArray(r.teams) && r.teams.length ? shortTeam(r.teams[0]) + (r.teams.length > 1 ? ' 외 ' + (r.teams.length - 1) + '팀' : '') : ''].filter(function (x) { return x !== ''; })) + '</p>' +
+        '<p class="hs">' + spans(hofLine(r)) + '</p>' + (aw.length ? '<p class="ha">' + spans(aw.slice(0, 4).concat(aw.length > 4 ? ['외 ' + (aw.length - 4) + '개'] : [])) + '</p>' : '') + '</div>' +
+        (r.pro ? '<div class="hw"><b>' + E.f1(+r.war || 0) + '</b><small>WAR</small></div>' : '') + '</li>';
+    }).join('') + '</ol>';
+  }
+  h += '<div class="mcat"><h4>만난 엔딩 <small>' + seenN + ' / ' + E.ENDS.length + '</small></h4><ul class="hends">' + E.ENDS.map(function (e) { var on = m.ends[e.id]; return '<li class="' + (on ? 'on' : 'off') + '"><i>' + esc(e.grade) + '</i>' + (on ? esc(e.title) : '???') + '</li>'; }).join('') + '</ul></div>';
+  return h + '<div class="mrow"><button class="btn" data-a="closeModal">닫기</button></div>';
+}
+function saveSum(p) { var t = ''; try { t = plain(E.view(p).title); } catch (e) { t = ''; } return [t, E.POS[p.pos] ? posName(p.pos) : '', '종합 ' + E.f1(E.ovr(p))].filter(function (x) { return x !== ''; }); }
+function curGame() { return S.p && S.p.phase !== 'end' && onScr('main') ? S.p : null; }
+function savesHtml() {
+  var cur = curGame(), h = '<h3>' + (cur ? '저장·메뉴' : '불러오기') + '</h3><ul class="svl">';
+  slotList().forEach(function (d, k) {
+    var i = k + 1, sum = '';
+    if (d) { try { sum = '<b>' + esc(d.p.name) + '</b><p>' + spans(saveSum(d.p).concat([stamp(d.at)])) + '</p>'; } catch (e) { sum = '<b>' + esc(d.p.name || '') + '</b>'; } }
+    h += '<li><div class="sinfo"><small>저장 칸 ' + i + '</small>' + (d ? sum : '<b class="emp">비어 있음</b>') + '</div><div class="sbtns">' + (cur ? '<button class="btn sm" data-a="slotSave" data-v="' + i + '">저장</button>' : '') + (d ? '<button class="btn sm ghost" data-a="slotLoad" data-v="' + i + '">불러오기</button>' : '') + '</div></li>';
+  });
+  h += '</ul><p class="snote">진행 상황은 달마다 자동으로 저장돼요. 저장 칸은 되돌아가고 싶은 순간을 따로 남겨 둘 때 써요.</p>' +
+    '<div class="sback"><h4>백업 파일</h4><p>명예의 전당, 도전 과제, 저장 칸을 파일 하나에 담아요. 다른 기기나 브라우저로 옮길 때 쓰고, 가져와도 지금 기록은 지워지지 않아요.</p><div class="brow"><button class="btn sm ghost" data-a="bkOut">파일로 내보내기</button><button class="btn sm ghost" data-a="bkIn">파일에서 가져오기</button></div></div>';
+  if (cur) h += '<div class="brow mrow"><button class="btn sm ghost" data-a="hall">명예의 전당</button><button class="btn sm ghost" data-a="chals">도전 과제</button><button class="btn sm ghost" data-a="quitYes">타이틀로</button></div>';
+  return h + '<div class="mrow"><button class="btn" data-a="closeModal">닫기</button></div>';
+}
+function savesModal() { openModal(savesHtml(), 'wide'); }
+function slotSave(i) { var p = curGame(); if (!p) return; if (!p.cid) p.cid = newCid(); save(); if (lsSet(SKEY + i, { at: Date.now(), p: p })) toast('저장 칸 ' + i + '에 저장했어요', true); else toast('저장하지 못했어요. 브라우저 저장 공간을 확인해 주세요'); savesModal(); }
+// 저장된 판을 이어서 시작한다(이어 하기·저장 칸 불러오기 공통).
+function resume(p) {
+  S.p = p; if (!p.cid) p.cid = newCid();
+  S.bump = false; S.shopN = null; S.prev = null; S.prevOvr = null; S.picks = []; S.open = null; S.logs = []; S.logHist = []; S.mtab = 'plan'; S.resetScroll = true; save();
+  var n = chalNew(p).length;
+  if (p.phase !== 'end' && E.event(p)) { try { renderMain(); S.resetScroll = true; } catch (e) { /* next()가 다시 그린다 */ } }
+  next(); if (n) toast('도전 과제 ' + n + '개를 이미 이뤘어요. 기록에 남겼어요', true);
+}
+function slotLoad(i) { var d = slotGet(i); if (!d) { savesModal(); return; } closeModal(); resume(JSON.parse(JSON.stringify(d.p))); toast('저장 칸 ' + i + '을 불러왔어요', true); }
+function bkOut() {
+  try {
+    var d = new Date(), z = function (n) { return (n < 10 ? '0' : '') + n; }, a = document.createElement('a');
+    var blob = new Blob([JSON.stringify({ app: 'callup', v: 1, at: Date.now(), meta: meta(), cur: load(), slots: slotList() })], { type: 'application/json' }), url = URL.createObjectURL(blob);
+    a.href = url; a.download = 'callup-backup-' + d.getFullYear() + z(d.getMonth() + 1) + z(d.getDate()) + '.json'; a.style.display = 'none'; document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 4000); toast('백업 파일을 만들었어요. 내려받기 폴더를 확인해 주세요', true);
+  } catch (e) { toast('이 화면에서는 파일을 만들 수 없어요'); }
+}
+function bkIn() {
+  var inp = document.createElement('input'); inp.type = 'file'; inp.accept = '.json,application/json';
+  inp.onchange = function () {
+    var f = inp.files && inp.files[0], rd; if (!f) return;
+    if (f.size > 6e6) { toast('콜업 백업 파일이 아니에요'); return; }
+    rd = new FileReader(); rd.onload = function () { bkApply(String(rd.result || '')); }; rd.onerror = function () { toast('파일을 읽지 못했어요'); }; rd.readAsText(f);
+  };
+  inp.click();
+}
+// 백업을 합친다. 지금 기기의 기록은 지우지 않고, 없는 것만 더한다.
+function bkApply(txt) {
+  var d, m = meta(), have = {}, addH = 0, addC = 0, addS = 0, cur = load(), str = function (v, n) { return String(v == null ? '' : v).slice(0, n); };
+  try { d = JSON.parse(txt); } catch (e) { d = null; }
+  if (!d || d.app !== 'callup' || !d.meta || typeof d.meta !== 'object') { toast('콜업 백업 파일이 아니에요'); return; }
+  m.hof.forEach(function (r) { have[r.cid] = 1; });
+  (Array.isArray(d.meta.hof) ? d.meta.hof : []).forEach(function (r) { if (r && typeof r === 'object' && typeof r.cid === 'string' && typeof r.name === 'string' && !have[r.cid]) { r.name = str(r.name, 8); m.hof.push(r); have[r.cid] = 1; if (r.end) m.ends[r.end] = 1; addH++; } });
+  var ch = d.meta.ch && typeof d.meta.ch === 'object' ? d.meta.ch : {}, en = d.meta.ends && typeof d.meta.ends === 'object' ? d.meta.ends : {};
+  E.CHALS.forEach(function (c) { var x = ch[c.id]; if (x && typeof x === 'object' && !m.ch[c.id]) { m.ch[c.id] = { at: +x.at || Date.now(), by: str(x.by, 8), pos: str(x.pos, 4) }; addC++; } });
+  E.ENDS.forEach(function (e) { if (en[e.id]) m.ends[e.id] = 1; });
+  if (m.hof.length > 200) m.hof.splice(0, m.hof.length - 200);
+  metaSave();
+  var mine = slotList();
+  (Array.isArray(d.slots) ? d.slots : []).forEach(function (sd) {
+    var i; if (!sd || !validSave(sd.p)) return;
+    if (mine.some(function (x) { return x && x.p.cid && x.p.cid === sd.p.cid && +x.at === +sd.at; })) return;
+    for (i = 0; i < NSLOT; i++) if (!mine[i]) { mine[i] = { at: +sd.at || Date.now(), p: sd.p }; if (lsSet(SKEY + (i + 1), mine[i])) addS++; return; }
+  });
+  if (validSave(d.cur) && d.cur.phase !== 'end' && !(cur && validSave(cur) && cur.phase !== 'end') && !S.p) lsSet(KEY, d.cur);
+  toast(addH + addC + addS ? '가져왔어요. 선수 ' + addH + '명, 도전 과제 ' + addC + '개, 저장 ' + addS + '개' : '새로 더할 기록이 없어요', true);
+  if (onScr('title')) renderTitle();
+  savesModal();
 }
 
 // ───────── 엔딩 ─────────
@@ -4026,7 +4279,7 @@ function shareText(p, e) {
   return l.join('\n');
 }
 function renderEnding() {
-  var p = S.p, e = E.ending(p), st = styleOf(p), h;
+  var p = S.p, e = E.ending(p), st = styleOf(p), h, lateCh = chalNew(p), hc = hofCommit(p);
   e.aws = e.aws || []; e.teams = e.teams || [];
   h = '<article class="paper' + (p.pro ? '' : ' solo') + '"><header class="mast pfull"><div class="name">' + logoSvg() + '</div><div class="meta"><b>' + esc(GAME_TITLE) + ' 특별판</b>' + esc(p.year) + '년 ' + (p.pro ? '11' : '9') + '월</div></header>' +
     '<div class="pmain"><p class="ptag"><b>' + (p.pro ? '은퇴 특집' : '드래프트 그 후') + '</b>' + esc(posName(p.pos)) + '</p><h1>' + esc(e.head) + '</h1>' +
@@ -4041,7 +4294,15 @@ function renderEnding() {
   if (p.hist.length) h += '<section class="box pfull"><h4>연도별 기록</h4>' + histTable(p) + '</section>';
   var hl = highlights(p);
   if (hl.length) h += '<section class="box pfull hlbox"><h4>커리어 하이라이트</h4><ol class="hl">' + hl.map(function (m) { return '<li class="t-' + esc(m.tier) + '"><span class="hy">' + esc(m.y) + '<i>만 ' + esc(m.age) + '세</i></span><b>' + esc(m.t) + (m.n > 1 ? ' <i>외 ' + (m.n - 1) + '회</i>' : '') + '</b></li>'; }).join('') + '</ol></section>';
-  h += '</article><div class="endbtns"><button class="btn ghost" data-a="copy">결과 복사</button><button class="btn" data-a="again">다시 하기</button></div>';
+  if (hc) {
+    var notes = [];
+    if (hc.firstEnd) notes.push('처음 만난 엔딩이에요. ' + E.ENDS.length + '가지 가운데 ' + hc.ends + '가지를 봤어요.');
+    if (hc.recs.length) notes.push('내 최고 기록을 새로 썼어요. ' + hc.recs.join(', ') + '.');
+    if (lateCh.length) notes.push('도전 과제 달성: ' + chalItems(lateCh).map(function (c) { return c.t; }).join(', ') + '.');
+    notes.push('도전 과제는 ' + E.CHALS.length + '개 가운데 ' + chalDone() + '개를 이뤘어요.');
+    h += '<section class="hofnote pfull"><b>' + (p.pro ? '명예의 전당 ' + hc.n + '번째 선수' : hc.n + '번째 야구 인생') + '</b>' + notes.map(function (t) { return '<p>' + esc(t) + '</p>'; }).join('') + '</section>';
+  }
+  h += '</article><div class="endbtns"><button class="btn ghost" data-a="copy">결과 복사</button><button class="btn ghost" data-a="hall">명예의 전당</button><button class="btn" data-a="again">다시 하기</button></div>';
   screen('ending'); app.innerHTML = h; fitRec(); top();
 }
 function copyText(t, btn) {
@@ -4053,7 +4314,7 @@ function copyText(t, btn) {
 // ───────── 입력 ─────────
 function startGame() {
   var c = S.c;
-  S.p = E.newGame({ name: c.name, y: c.y, m: c.m, d: c.d, pos: c.pos, answers: c.answers, seed: c.seed });
+  S.p = E.newGame({ name: c.name, y: c.y, m: c.m, d: c.d, pos: c.pos, answers: c.answers, seed: c.seed }); S.p.cid = newCid();
   S.prev = null; S.prevOvr = null; S.picks = []; S.plan = 'bal'; S.tab = 'skill'; S.mtab = 'plan'; S.open = null; S.logs = []; S.logHist = []; S.resetScroll = true; save();
   renderMain();
   openModal('<h3>고등학교 1학년, 3월</h3><p class="body">' + esc(S.p.school.n) + ' 야구부에 입학했다.\n\n한 달에 쓸 수 있는 일정은 세 칸. 대회가 있는 달에는 한 칸이 경기로 묶인다.\n\n3학년 9월 드래프트까지 30개월. 기술, 몸, 멘탈, 공부, 휴식. 전부 챙길 수는 없다.</p><button class="btn" data-a="closeModal">시작</button>');
@@ -4066,7 +4327,7 @@ function onClick(ev) {
     case 'new': S.c = { name: '', y: 2010, m: 5, d: 5, pos: null, answers: [], seed: newSeed() }; renderCreate(); top(); break;
     case 'new2': renderCreate(); top(); break;
     case 'title': renderTitle(); break;
-    case 'continue': S.p = load(); if (!S.p) { renderTitle(); break; } S.bump = false; S.shopN = null; S.prev = null; S.prevOvr = null; S.picks = []; S.open = null; S.logs = []; S.logHist = []; S.mtab = 'plan'; S.resetScroll = true; if (S.p.phase !== 'end' && E.event(S.p)) { try { renderMain(); S.resetScroll = true; } catch (e) { /* next()가 다시 그린다 */ } } next(); break;
+    case 'continue': { var cp = load(); if (!cp) { renderTitle(); break; } resume(cp); break; }
     case 'toPos': readCreate(); if (!S.c.name) S.c.name = '무명'; renderPos(); break;
     case 'pos': S.c.pos = v; S.c.answers = []; renderPrologue(); break;
     case 'pro': S.c.answers.push(+v); if (S.c.answers.length >= E.PROLOGUE.length) startGame(); else renderPrologue(); break;
@@ -4077,6 +4338,15 @@ function onClick(ev) {
     case 'wallet': shopSeen(S.p); save(); renderMain(); walletModal(); break;
     case 'tipoff': { var tp = S.p; tp.tipOff = tp.tipOff || {}; tp.tipOff[v] = tipKey(tp); save(); var tm = modal.querySelector('.tip'); if (tm) tm.parentNode.removeChild(tm); renderMain(); break; }
     case 'miles': openModal(boardHtml(p), 'wide'); break;
+    case 'hall': openModal(hallHtml(), 'wide'); break;
+    case 'chals': openModal(chalsHtml(), 'wide'); break;
+    case 'saves': savesModal(); break;
+    case 'slotSave': if (slotGet(+v)) openModal('<h3>저장 칸 ' + esc(v) + '에 덮어쓸까요?</h3><p class="body">이 칸에 있던 저장은 사라져요.</p><button class="btn" data-a="slotSaveYes" data-v="' + esc(v) + '">덮어쓴다</button><div style="height:8px"></div><button class="btn ghost" data-a="saves">돌아가기</button>'); else slotSave(+v); break;
+    case 'slotSaveYes': slotSave(+v); break;
+    case 'slotLoad': { var lc = curGame() || load(); if (lc && validSave(lc) && lc.phase !== 'end') openModal('<h3>저장 칸 ' + esc(v) + '을 불러올까요?</h3><p class="body">지금 진행 중인 ' + esc(lc.name || '') + ' 선수의 자리를 대신해요. 남겨 두려면 먼저 저장 칸에 저장해 주세요.</p><button class="btn" data-a="slotLoadYes" data-v="' + esc(v) + '">불러온다</button><div style="height:8px"></div><button class="btn ghost" data-a="saves">돌아가기</button>'); else slotLoad(+v); break; }
+    case 'slotLoadYes': slotLoad(+v); break;
+    case 'bkOut': bkOut(); break;
+    case 'bkIn': bkIn(); break;
     case 'roll': { readCreate(); var s0 = S.c.seed; do { S.c.seed = newSeed(); } while (S.c.seed === s0); updTalent(); break; }
     case 'fold': { var fs = modal.querySelector('.sheet'), fb = fs && fs.querySelector('.grab'); if (fs) { var fo = fs.classList.toggle('fold'); modal.classList.toggle('folded', fo); fb.setAttribute('aria-expanded', !fo); fb.firstChild.textContent = fo ? '펼치기' : '접기'; } break; }
     case 'buy': if (typeof E.buy === 'function') trade(E.buy, v); break;
